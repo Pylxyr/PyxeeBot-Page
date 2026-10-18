@@ -1,7 +1,7 @@
 {
-  "name": "PyxeeBot — Self-hosted Discord Music Bot",
-  "short_name": "PyxeeBot",
-  "description": "A self-hosted Discord music bot with ranked search, Last.fm-powered curation, and a persistent queue.",
+  "name": "Pyxee Suite — PyxeeRadio, Pyxee and PyxeeTB",
+  "short_name": "Pyxee",
+  "description": "Self-hosted tools for Twitch streams and desktop music: PyxeeRadio, PyxeeTB and Pyxee.",
   "start_url": "/PyxeeBot-Page/",
   "scope": "/PyxeeBot-Page/",
   "display": "standalone",

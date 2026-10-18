@@ -12,261 +12,222 @@ const LOGO = `${BASE}assets/logo.png`
 
 const PROJECTS = [
   {
-    id: 'pyxeebot',
-    name: 'PyxeeBot',
-    tag: 'Discord',
-    status: 'Stable',
-    blurb: 'Self-hosted music bot for Discord.',
+    id: 'pyxeeradio',
+    name: 'PyxeeRadio',
+    tag: 'Twitch · OBS',
+    status: 'Windows · Linux',
+    blurb: 'Song requests from Twitch chat, played into OBS.',
     description:
-      'Plays YouTube audio in Discord voice channels. Builds similar-track queues from Last.fm and restores the queue after a restart. Runs on a single-core VPS with 1 GB of RAM.',
-    stack: ['Python 3.11+', 'discord.py', 'yt-dlp', 'aiosqlite'],
-    repo: 'https://github.com/Pylxyr/PyxeeBot',
-    highlights: [
-      {
-        title: 'Search',
-        text: '!play queues yt-dlp’s top match. !search lists up to 10 candidates so you can pick the right one.',
-      },
-      {
-        title: 'Last.fm curation',
-        text: '!vibe builds a similar-track queue you can trim before adding. !autoplay queues a similar track when the queue runs empty. Both need a free Last.fm API key; the bot runs without one.',
-      },
-      {
-        title: 'Persistence',
-        text: 'Queues, playlists and per-server settings are stored in SQLite. Background prefetch and near-end preload reduce gaps between tracks.',
-      },
-      {
-        title: 'Server control',
-        text: 'DJ roles, vote-skip, hybrid slash commands, per-server prefix, idle and empty-channel timeouts — all configurable.',
-      },
-    ],
-    commands: [
-      ['!play', 'Queue a URL, playlist or search'],
-      ['!search', 'Browse results before queuing'],
-      ['!vibe', 'Last.fm-curated similar tracks'],
-      ['!nowplaying', 'Live panel with controls'],
-      ['!queue', 'Show the current queue'],
-      ['!skip', 'Vote-skip or force-skip'],
-      ['!autoplay', 'Toggle similar-track refill'],
-      ['!setdj', 'Assign a DJ role'],
-    ],
-    previews: [
-      { m: 'dcNow', wide: false, cap: '!p zutomayo saturn queues the top yt-dlp match. The panel carries transport buttons, Queue and Close, and shows who requested the track.' },
-      { m: 'dcVibe', wide: false, cap: '!vb yorushika plover asks Last.fm for similar tracks. Here 24 of 25 are selected; trim from the dropdown, then Queue All, Save Playlist or Cancel.' },
-    ],
-    quickstart: [
-      'git clone https://github.com/Pylxyr/PyxeeBot.git ~/musicbot',
-      'cd ~/musicbot',
-      'bash deploy/setup_oracle.sh   # or setup_gcp.sh / setup.sh',
-    ],
-    facts: [
-      ['Target host', '1 core, 1 GB RAM — Oracle E2.1.Micro, GCP e2-micro'],
-      ['Invite permissions', '3230720 — View, Send, Embed, History, Connect, Speak'],
-      ['Safety', 'Private/LAN URLs refused; titles can never ping @everyone or roles'],
-      ['systemd', 'MemoryMax=700M, no capabilities, read-only home'],
-    ],
-    specs: [
-      ['64 kbps', 'Opus default'],
-      ['128', 'Stream-URL cache entries'],
-      ['25', 'Tracks per playlist URL'],
-      ['30 min', 'Stream URL TTL'],
-    ],
-  },
-  {
-    id: 'twitch-bot',
-    name: 'Pyxee Twitch Bot',
-    tag: 'Twitch',
-    status: 'Stable',
-    blurb: 'Chat bot for Twitch: points, moderation and commands.',
-    description:
-      'A standalone Twitch chat bot with a points economy, AutoMod, custom commands, giveaways, predictions and a password-gated settings dashboard. Everything runs on your machine — no cloud account required.',
-    stack: ['Python 3.11+', 'TwitchIO 3', 'SQLite', 'aiohttp'],
-    repo: 'https://github.com/Pylxyr/pyxee-twitch-bot',
-    highlights: [
-      {
-        title: 'Points & ranks',
-        text: 'Passive points and watch-time, ranks from Newcomer to Legend, !daily, !give, opt-in !gamble and !duel. Subs can earn at a higher rate.',
-      },
-      {
-        title: 'AutoMod',
-        text: 'Link, caps and blocked-term filters with VIP/sub exemptions, !permit, warn-then-timeout escalation and optional message deletion.',
-      },
-      {
-        title: 'Custom commands',
-        text: 'Mod-managed with variables, cooldowns and role gates. Automatically listed on the public /commands reference page.',
-      },
-      {
-        title: 'Alerts & tools',
-        text: 'Follow/sub/raid/cheer announcements, Hype Train, native Predictions, timers, counters, quotes, 8-ball, viewer queue and giveaways.',
-      },
-    ],
-    commands: [
-      ['!daily', 'Claim daily points'],
-      ['!give', 'Transfer points'],
-      ['!duel', 'PvP wager'],
-      ['!quote', 'View or add quotes'],
-      ['!8ball', 'Ask the magic ball'],
-      ['!giveaway', 'Run a prize draw'],
-      ['!predict', 'Start a Prediction'],
-      ['!counter', 'Named counters'],
-    ],
-    previews: [
-      { m: 'chat', wide: false, cap: 'Points, quotes and moderation run from chat; the bot answers as itself.' },
-      { m: 'console', wide: false, cap: 'The local web server (127.0.0.1:8098 by default) lists every command and serves /healthz.' },
-    ],
-    quickstart: [
-      'git clone https://github.com/Pylxyr/pyxee-twitch-bot.git',
-      'cd pyxee-twitch-bot && bash ./deploy/setup.sh',
-      'python bot.py --check-config   # validates .env, never touches Twitch',
-    ],
-    facts: [
-      ['Required config', 'TWITCH_CLIENT_ID, _CLIENT_SECRET, _BOT_ID, _OWNER_ID'],
-      ['HTTP', '127.0.0.1:8098 by default — publish through Caddy'],
-      ['Health', '/healthz returns 503 when the database is down'],
-      ['Backups', 'community.db daily, newest 7 kept'],
-      ['Tests', '125 test functions across 22 files'],
-    ],
-    specs: [
-      ['Local', 'No cloud'],
-      ['/commands', 'Public reference'],
-      ['/settings', 'Gated dashboard'],
-      ['EventSub', 'Realtime alerts'],
-    ],
-  },
-  {
-    id: 'twitch-radio',
-    name: 'Twitch Radio',
-    tag: 'OBS · Stream',
-    status: 'Stable',
-    blurb: 'Song requests for Twitch, played into OBS.',
-    description:
-      'Viewers type !sr in chat. The bot queues the track, serves one continuous Opus stream and a now-playing overlay. Runs entirely on your PC — 127.0.0.1 only, no telemetry, Windows installer or Linux from source.',
-    stack: ['Python 3.11+', 'Electron', 'yt-dlp', 'ffmpeg', 'Opus'],
-    repo: 'https://github.com/Pylxyr/Twitch-Radio',
+      'Viewers type !sr with a song name or YouTube link; the bot queues it and plays it through OBS alongside a now-playing overlay. It runs on your own PC, serves on 127.0.0.1 only, and has no account, cloud service or telemetry.',
+    stack: ['Python 3.11+', 'Tauri desktop app', 'yt-dlp', 'ffmpeg', 'Opus'],
+    repo: 'https://github.com/Pylxyr/PyxeeRadio',
     highlights: [
       {
         title: 'One continuous stream',
-        text: 'OBS Media Source points at http://127.0.0.1:8098/stream.opus. Gapless hand-over, silence when idle instead of a disconnect.',
+        text: 'The OBS Media Source points at http://127.0.0.1:8098/stream.opus. The stream stays live while the bot runs: silence when nothing plays, no disconnect, and a gapless hand-over between songs.',
       },
       {
         title: 'Now-playing overlay',
-        text: 'Transparent browser source at /overlay. Shows the current track and requester — size it however you like in OBS.',
+        text: 'A Browser Source at /overlay with a transparent background, about 420 px wide; size it in OBS. The overlay and dashboard trail the player by an adjustable delay (default 3 s) so they match what you hear.',
       },
       {
         title: 'Resource use',
-        text: 'Lookups run in short-lived processes that exit after idle. Encoder only runs while something is listening. Under 100 MB when quiet.',
+        text: 'Lookups run in separate processes that exit after two idle minutes. The Python process stays well under 100 MB while nothing plays; the Opus encoder feeding silence costs roughly 1% of one CPU core.',
       },
       {
         title: 'Desktop app',
-        text: 'Windows installer bundles ffmpeg. Close to tray and the window is truly gone — no hidden Chromium. Linux AppImage available.',
+        text: 'The Windows installer bundles ffmpeg. The dashboard has a search bar for queuing without chat, a radio lookahead of 1–15 songs, light and dark themes, and closes to the tray without leaving a hidden browser running. Linux: from source or the portable tarball.',
       },
     ],
+    commandsLabel: 'Chat commands',
     commands: [
-      ['!sr', 'Request a song or YouTube link'],
-      ['!sq', 'Show the song queue'],
-      ['!skip', 'Skip (mods or requester)'],
-      ['!radio', 'Toggle auto-radio mode'],
+      ['!sr', 'Queue a YouTube song by link or search by name'],
+      ['!sq', 'Show what is coming up (also !songqueue)'],
+      ['!skip', 'Mods, the broadcaster or the song’s requester'],
+      ['!radio', 'Check auto-radio; the broadcaster sets on or off'],
     ],
     previews: [
-      { m: 'dash', wide: true, cap: 'The desktop dashboard (v1.1.0): uptime, OBS listeners, queue, per-component health checks, and the OBS source URLs with copy buttons.' },
-      { m: 'overlay', wide: false, cap: 'The overlay Browser Source: current track, who requested it, and what is up next.' },
+      { m: 'dash', wide: true, cap: 'Illustrative sketch of the desktop dashboard: stats, now playing, queue, connection health and the two OBS source addresses with copy buttons. Not a screenshot.' },
+      { m: 'overlay', wide: false, cap: 'Illustrative sketch of the overlay Browser Source: the current track and its progress.' },
     ],
     quickstart: [
-      '# Windows: run "Twitch Radio Setup x.y.z.exe" from Releases',
+      '# Windows: run the installer, PyxeeRadio Setup x.y.z.exe, from the repo’s Releases page',
+      '# Linux, from source (needs ffmpeg and a JS runtime such as Deno on PATH):',
+      'git clone https://github.com/Pylxyr/PyxeeRadio.git',
+      'cd PyxeeRadio',
+      'python3 -m venv .venv && .venv/bin/pip install -r requirements.txt',
+      'cp .env.example .env   # fill in the four Twitch values',
+      '.venv/bin/python bot.py',
       'OBS Media Source   http://127.0.0.1:8098/stream.opus',
       'OBS Browser Source http://127.0.0.1:8098/overlay',
     ],
     facts: [
-      ['Accounts', 'Two Twitch accounts: your channel + a bot account (mod it)'],
-      ['OAuth redirect', 'http://localhost:4343/oauth/callback'],
-      ['Lookups', '2 parallel, 45 s timeout, exit after 120 s idle'],
-      ['Network', 'Out to Twitch, YouTube, GitHub (update checks) only'],
+      ['Needs', 'A free Twitch developer app, a second Twitch account for the bot (made a mod), and OBS'],
+      ['OAuth redirect', 'http://localhost:4343/oauth/callback, category Chat Bot'],
+      ['Network', 'Listens on 127.0.0.1 only. Connects out to Twitch, YouTube and GitHub (update checks)'],
+      ['Desktop app data', '%APPDATA%\\TwitchRadio — the folder keeps its old name on purpose'],
+      ['Limits', 'YouTube only. It feeds OBS locally and does not stream to Twitch itself'],
     ],
     specs: [
       ['127.0.0.1', 'Local only'],
       ['160 kbps', 'Opus default'],
-      ['Gapless', 'Hand-over'],
-      ['1.1.0', 'Desktop app'],
+      ['8098', 'Default port'],
+      ['< 100 MB', 'Python process, idle'],
     ],
   },
   {
-    id: 'pryxea',
-    name: 'Pryxea',
-    tag: 'Rust · WIP',
-    status: 'In progress',
-    blurb: 'Rust rewrite of Twitch Radio.',
+    id: 'pyxee',
+    name: 'Pyxee',
+    tag: 'Desktop',
+    status: 'Milestones 1–5 done',
+    statusClass: 'wip',
+    blurb: 'Standalone music player for Windows 10 and 11.',
     description:
-      'A Rust rewrite of Twitch Radio aimed at minimal binary size and memory use. One native binary, in-process Opus encode, no Electron, no bundled Python, no ffmpeg processes. Audio and lookups work today; the Twitch side is next.',
-    stack: ['Rust 1.85+', 'tokio', 'hyper', 'symphonia', 'rustls', 'libopus'],
-    repo: 'https://github.com/Pylxyr/Pryxea',
+      'A desktop music player modeled on YouTube Music for Android. Audio, queue and library are written in Rust; the interface is Svelte in a Tauri 2 (WebView2) window. It is for personal use and is not a chat bot.',
+    caveat:
+      'Milestones 1–5 are done. The audio, yt-dlp and library code is covered by automated tests with local files, but has not yet been run against YouTube, a real sound card or a real Windows profile. The README lists what to verify on Windows.',
+    stack: ['Rust', 'Tauri 2', 'Svelte', 'TypeScript', 'Tailwind', 'yt-dlp'],
+    repo: 'https://github.com/Pylxyr/Pyxee',
+    prompt: '> ',
     highlights: [
       {
-        title: 'Binary size',
-        text: 'Server binary ~0.76 MB. Full lookup + engine example ~2.23 MB. Idle RSS ~2.5 MB on one thread.',
+        title: 'Audio decoded in-process',
+        text: 'A built-in, audio-only libav build decodes, resamples and plays gaplessly inside the app. No ffmpeg is needed, and the check script confirms none is ever started.',
       },
       {
-        title: 'In-process audio',
-        text: 'Decode (Opus / AAC-LC), resample, encode and publish five 20 ms Opus packets per Ogg page — all inside the same process.',
+        title: 'Search and queue',
+        text: 'yt-dlp finds and resolves streams, paced by the app: one run at a time, one second apart, with a two-minute pause after a rate limit. The queue and state machine live in a crate with no I/O.',
       },
       {
-        title: 'On-demand tools',
-        text: 'yt-dlp and QuickJS are downloaded on first use, hash-checked, and killed with their process tree when a lookup finishes.',
+        title: 'Library',
+        text: 'A SQLite library with likes, playlists, history and a Home screen.',
       },
       {
-        title: 'Roadmap',
-        text: 'Steps 1–3 complete (config, audio engine, lookups). Twitch EventSub and the five chat commands are next, then queue persistence and packaging.',
+        title: 'Themes',
+        text: 'Ten built-in themes, including Dark, Light, YT Music and OLED black. Match system picks one theme for light Windows and another for dark; Customize edits seven colors with a readability check, and themes export and import as text.',
       },
     ],
+    commandsLabel: 'Environment variables',
     commands: [
-      ['!sr', 'Request a song (planned)'],
-      ['!skip', 'Skip current (planned)'],
-      ['!nowplaying', 'Current track (planned)'],
-      ['!sq', 'Song queue (planned)'],
-      ['!radio', 'Autoplay toggle (planned)'],
+      ['PYXEE_YTDLP', 'Path to yt-dlp'],
+      ['PYXEE_COOKIES', 'Path to a Netscape-format cookies.txt'],
+      ['PYXEE_COOKIES_FROM_BROWSER', 'yt-dlp browser cookie source, e.g. firefox'],
+      ['PYXEE_LOG', 'error, warn, info (default), debug or trace'],
     ],
     previews: [
-      { m: 'meter', wide: false, cap: 'Measured on Linux x86-64: binary size and resident memory from idle to a full streaming load.' },
-      { m: 'overlay', wide: false, cap: 'The overlay and WebSocket hub are already implemented (roadmap step 1); Twitch comes next.' },
+      { m: 'player', wide: false, cap: 'Illustrative sketch of the layout: Home, Search and Library, a queue, and a player bar. Placeholder text, not a screenshot.' },
+      { m: 'themes', wide: false, cap: 'Illustrative sketch of the theme list in Settings, Appearance.' },
     ],
     quickstart: [
-      'git clone https://github.com/Pylxyr/Pryxea.git && cd Pryxea',
-      'cargo build --release   # needs Rust 1.85+ and cmake',
-      'cargo run --release --example lookup -- "song name or YouTube URL"',
+      'git clone https://github.com/Pylxyr/Pyxee.git',
+      'cd Pyxee',
+      'get-tools.cmd   # downloads yt-dlp and checks its SHA-256',
+      'dev.cmd         # installs UI packages, starts the dev server and the app',
+      '# build-installer.cmd makes an unsigned NSIS .exe and .msi',
     ],
     facts: [
-      ['Formats', 'Opus (WebM/MP4) and AAC-LC; HE-AAC, surround, live and HLS refused'],
-      ['Peak RSS', '11 MB streaming, 5.4 MB with 20 WebSockets + 5 listeners'],
-      ['Security', 'Loopback only; Host header checked against DNS rebinding'],
-      ['Known diff', 'AAC keeps ~23 ms priming; Opus up to ~14 ms end padding'],
-    ],
-    roadmap: [
-      ['Config, stores, command parser, Ogg hub, HTTP/WS, overlay', 'done'],
-      ['Audio engine: decode, resample, Opus encode, gapless', 'done'],
-      ['HTTPS client, yt-dlp lookups, tool installer, radio mix', 'done'],
-      ['Twitch: OAuth, EventSub chat, five commands', 'next'],
-      ['Queue, player loop, persistence, /settings', 'todo'],
-      ['Tray icon, packaging, CI', 'todo'],
+      ['Prerequisites', 'Rust 1.91 (MSVC), Visual Studio Build Tools (C++), Node 22+, WebView2 runtime'],
+      ['Installer', 'Unsigned, so Windows SmartScreen warns on first run: More info, then Run anyway'],
+      ['Planned', 'In-app yt-dlp updater with rollback, portable build and code signing (milestone 7)'],
+      ['Logs', 'Settings, Diagnostics, Open log folder: %LOCALAPPDATA%\\dev.pyxee.app\\logs\\pyxee.log'],
+      ['Licences', 'MIT. FFmpeg parts are LGPL-2.1; yt-dlp is bundled separately (Unlicense)'],
     ],
     specs: [
-      ['0.76 MB', 'Binary'],
-      ['2.5 MB', 'Idle RSS'],
-      ['~1.2 %', 'CPU while playing'],
-      ['Unlicense', 'Public domain'],
+      ['1–5', 'Milestones done'],
+      ['10', 'Built-in themes'],
+      ['0', 'ffmpeg processes started'],
+      ['MIT', 'Licence'],
+    ],
+  },
+  {
+    id: 'pyxeetb',
+    name: 'PyxeeTB',
+    tag: 'Twitch · Chat',
+    status: 'Linux',
+    blurb: 'Twitch chat bot: moderation, points and custom commands.',
+    description:
+      'A standalone Twitch chat bot for moderation, viewer engagement and optional stream alerts. It serves a public /commands page, a /settings dashboard behind your reverse proxy’s sign-in, and a chat overlay. It is not a song-request radio; that is PyxeeRadio.',
+    stack: ['Python 3.11+', 'TwitchIO 3.3.2', 'SQLite', 'systemd'],
+    repo: 'https://github.com/Pylxyr/PyxeeTB',
+    highlights: [
+      {
+        title: 'Points and ranks',
+        text: 'Passive points and watch-time, ranks from Newcomer to Legend, !daily, !give, and opt-in !gamble and !duel. Subscribers can earn at a higher rate.',
+      },
+      {
+        title: 'Chat filters',
+        text: 'Links, excessive caps and a blocked-terms list, with !permit, an allowed-domain list, VIP and sub exemptions, rate-limited warnings, optional message deletion and warn-then-timeout escalation.',
+      },
+      {
+        title: 'Custom commands',
+        text: 'Mod-managed, with {user}, {touser}, {args}, {count} and {channel} variables, per-command cooldown and role, and a reserved-name list so they never clash with another bot. They appear on the public /commands page.',
+      },
+      {
+        title: 'Alerts and tools',
+        text: 'Follow, sub, cheer and raid announcements are optional and off by default. Also Hype Train, native Predictions and polls, timers, counters, quotes, !8ball, a viewer queue and giveaways. Features that need extra OAuth scopes degrade gracefully without them.',
+      },
+    ],
+    commandsLabel: 'Chat commands (selection)',
+    commands: [
+      ['!daily', 'Claim the daily points bonus'],
+      ['!give', 'Give points to another chatter'],
+      ['!duel', 'PvP points wager, when enabled'],
+      ['!quote', 'A random or specific quote'],
+      ['!permit', 'Mods: let a chatter post links briefly'],
+      ['!addcom', 'Mods: add a custom command'],
+      ['!counter', 'Mods: manage named counters'],
+      ['!predict', 'Mods: run a native Twitch Prediction'],
+    ],
+    previews: [
+      { m: 'chat', wide: false, cap: 'Illustrative chat: points, counters and a link permit, with the bot answering as its own account.' },
+      { m: 'console', wide: false, cap: 'Simplified sketch of the public /commands page, which lists built-in and custom commands.' },
+    ],
+    quickstart: [
+      'git clone https://github.com/Pylxyr/PyxeeTB.git pyxeetb',
+      'cd pyxeetb',
+      'bash ./deploy/setup.sh   # packages, virtualenv, systemd unit, .env wizard',
+      '.venv/bin/python bot.py --check-config   # validates .env, never touches Twitch',
+    ],
+    facts: [
+      ['Required config', 'TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, TWITCH_BOT_ID, TWITCH_OWNER_ID'],
+      ['Twitch app', 'Category Chat Bot, Client Type Confidential, redirect http://localhost:4343/oauth/callback'],
+      ['HTTP', '127.0.0.1:8098 by default; publish it through a reverse proxy such as Caddy'],
+      ['Health', '/healthz reports chat, live state and database; 503 when the database is unreachable'],
+      ['Backups', 'community.db daily, newest 7 kept — on the same disk, so copy them elsewhere'],
+      ['Chat overlay', '/chat-overlay Browser Source: the last 10 messages or 10 minutes'],
+    ],
+    specs: [
+      ['Linux', 'Platform'],
+      ['/commands', 'Public reference'],
+      ['/settings', 'Dashboard behind your proxy'],
+      ['7', 'Daily backups kept'],
     ],
   },
 ]
 
 const LINKS = [
-  ['Twitch Radio', 'Pryxea', 'Pryxea is a ground-up Rust rewrite of Twitch Radio. Same chat commands, same OBS endpoints, and an existing .env carries over.'],
-  ['Pyxee Twitch Bot', 'Twitch Radio', 'Both build on TwitchIO 3.3.2 and aiohttp, and each serves its own local web UI on port 8098 by default. Pick the moderation bot, the radio, or both.'],
-  ['PyxeeBot', 'Twitch Radio', 'Both use yt-dlp to find the stream and Opus to carry it. On Discord the audio goes through FFmpeg at 64 kbps; on Twitch it is one 160 kbps stream into OBS.'],
+  [
+    'PyxeeTB',
+    'PyxeeRadio',
+    'PyxeeTB runs the chat: moderation, points, custom commands, alerts. PyxeeRadio takes song requests and feeds OBS. They are separate programs and neither needs the other. Both default to port 8098, so change one if they share a machine. PyxeeRadio’s queue command is !sq because !queue is commonly taken, and PyxeeTB can reserve command names another bot answers to.',
+  ],
+  [
+    'PyxeeRadio',
+    'Pyxee',
+    'Related by name, different jobs. PyxeeRadio feeds a Twitch stream through OBS; Pyxee is a player for your own listening, with a library, playlists and themes. Both use yt-dlp to find audio and both play gaplessly. Pyxee is not a bot.',
+  ],
+  [
+    'PyxeeTB',
+    'Pyxee',
+    'Share a name and an author, not code or features. PyxeeTB runs on a Linux server for a Twitch channel; Pyxee runs on a Windows PC.',
+  ],
 ]
 
-/* Hero preview data (demo content, shaped like each project's real commands) */
+/* Hero preview data (illustrative sketches, shaped like each project's real interface) */
 const PV = {
-  pyxeebot: { chip: 'Discord · now-playing panel', hero: ['dcNow'] },
-  'twitch-radio': { chip: 'Desktop dashboard + OBS overlay', hero: ['dashLite', 'overlay'] },
-  'twitch-bot': { chip: 'Twitch · chat', hero: ['chat'] },
-  pryxea: { chip: 'Rust · measured footprint', hero: ['meter'] },
+  pyxeeradio: { chip: 'Desktop dashboard + OBS overlay · sketch', hero: ['dashLite', 'overlay'] },
+  pyxee: { chip: 'Desktop player · sketch', hero: ['player'] },
+  pyxeetb: { chip: 'Twitch chat · sketch', hero: ['chat'] },
 }
 
 const GITHUB = 'https://github.com/Pylxyr'
@@ -274,15 +235,15 @@ const GITHUB = 'https://github.com/Pylxyr'
 const APPROACH = [
   [
     'Local first',
-    'Everything runs on your hardware. Discord bots on a free-tier VPS, Twitch tools on the same PC you stream from. No mandatory accounts, no cloud dependency.',
+    'PyxeeRadio runs on the PC you stream from and listens on 127.0.0.1 only. PyxeeTB runs on a Linux server you control, and you decide how to publish its web pages. Pyxee is a desktop app. None of them needs a Pyxee account.',
   ],
   [
-    'Playback continuity',
-    'Queue persistence, prefetch, gapless hand-over and explicit skip rules. Playback resumes after a restart.',
+    'Gapless playback',
+    'PyxeeRadio prepares the next song before the current one ends. Pyxee’s audio engine is built around gapless playback.',
   ],
   [
     'Small footprint',
-    'The Discord bot targets a host with 1 GB of RAM. The Rust radio idles at about 2.5 MB.',
+    'PyxeeRadio’s Python process stays well under 100 MB while idle, and its lookup processes exit when unused. PyxeeTB ships a systemd unit with memory and CPU caps and a tight sandbox.',
   ],
 ]
 
@@ -336,7 +297,7 @@ export default function App() {
       return 'dark'
     }
   })
-  const [activeProject, setActiveProject] = useState('pyxeebot')
+  const [activeProject, setActiveProject] = useState('pyxeeradio')
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [copied, setCopied] = useState(false)
@@ -422,9 +383,13 @@ export default function App() {
   }
 
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+
       {/* ── Nav ─────────────────────────────────────────────── */}
-      <nav className="nav">
+      <nav className="nav" aria-label="Primary">
         <div className="nav-inner shell">
           <Brand />
           <div className="links">
@@ -441,7 +406,7 @@ export default function App() {
           <div className="nav-right">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <a className="nav-cta" href={project.repo} target="_blank" rel="noopener noreferrer">
-              Open repo ↗
+              {project.name} on GitHub ↗
             </a>
             <button
               className={`menu-toggle${menuOpen ? ' open' : ''}`}
@@ -457,7 +422,7 @@ export default function App() {
         </div>
       </nav>
 
-      <div className={`nav-mobile${menuOpen ? ' open' : ''}`}>
+      <nav className={`nav-mobile${menuOpen ? ' open' : ''}`} aria-label="Mobile">
         <a href="#projects" onClick={() => setMenuOpen(false)}>
           Projects
         </a>
@@ -479,19 +444,21 @@ export default function App() {
         <a href={GITHUB} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
           GitHub ↗
         </a>
-      </div>
+      </nav>
 
+      <main id="main">
       {/* ── Hero ────────────────────────────────────────────── */}
-      <header className="hero shell" id="top" data-section="hero">
+      <section className="hero shell" id="top" data-section="hero" aria-labelledby="hero-title">
         <div className="hero-head reveal">
           <div className="label">Open source · Self-hosted</div>
-          <h1>Self-hosted music and chat tools for Discord and Twitch.</h1>
+          <h1 id="hero-title">Self-hosted tools for Twitch streams and desktop music.</h1>
         </div>
 
         <div className="hero-side reveal">
           <p className="lede">
-            Four open-source projects: a Discord music bot, a Twitch chat bot, a song-request radio
-            for OBS, and a Rust rewrite of that radio. Each one runs on your own machine.
+            Three open-source projects. PyxeeRadio plays Twitch chat’s song requests into OBS.
+            PyxeeTB moderates and runs a Twitch chat. Pyxee is a music player for Windows. Each runs
+            on hardware you control.
           </p>
           <div className="hero-actions">
             <a className="button" href="#projects">
@@ -504,16 +471,15 @@ export default function App() {
         </div>
 
         <div className="hero-visual reveal">
-          <div className="hero-switch" role="tablist" aria-label="Preview project">
+          <div className="hero-switch" role="group" aria-label="Preview project">
             {PROJECTS.map((p) => (
               <button
                 key={p.id}
-                role="tab"
-                aria-selected={p.id === activeProject}
+                aria-pressed={p.id === activeProject}
                 className={p.id === activeProject ? 'on' : ''}
                 onClick={() => selectProject(p.id, { scroll: false })}
               >
-                {p.name.replace('Pyxee ', '')}
+                {p.name}
               </button>
             ))}
           </div>
@@ -529,14 +495,14 @@ export default function App() {
             </div>
           </div>
         </div>
-      </header>
+      </section>
 
       {/* ── Projects ────────────────────────────────────────── */}
       <Section n="01" label="Projects" id="projects" data-section="projects" className="projects">
         <div className="section-head reveal">
-          <h2>Four projects</h2>
+          <h2>Three projects</h2>
           <p className="prose">
-            Self-hosted and open source. No Pyxee account, no telemetry, no required cloud service.
+            Self-hosted and open source. None of them needs a Pyxee account or a cloud service run by the author.
           </p>
         </div>
 
@@ -553,7 +519,7 @@ export default function App() {
                 <span>{p.blurb}</span>
               </span>
               <span className="ix-stack">{p.stack.slice(0, 3).join(' · ')}</span>
-              <span className={`status ${p.status === 'Stable' ? 'stable' : 'wip'}`}>{p.status}</span>
+              <span className={`status ${p.statusClass || 'plain'}`}>{p.status}</span>
               <span className="ix-go">Details →</span>
             </button>
           ))}
@@ -592,6 +558,7 @@ export default function App() {
             </div>
             <h2>{project.name}</h2>
             <p className="detail-lede">{project.description}</p>
+            {project.caveat && <p className="detail-caveat">{project.caveat}</p>}
             <div className="detail-actions">
               <a className="button" href={project.repo} target="_blank" rel="noopener noreferrer">
                 GitHub ↗
@@ -599,6 +566,9 @@ export default function App() {
               <button className="button ghost" onClick={copyClone}>
                 {copied ? 'Copied' : 'Copy clone command'}
               </button>
+              <span className="visually-hidden" role="status">
+                {copied ? 'Clone command copied to clipboard' : ''}
+              </span>
             </div>
             <div className="stack-row">
               {project.stack.map((s) => (
@@ -619,7 +589,7 @@ export default function App() {
           <div className="highlights">
             {project.highlights.map((h) => (
               <div key={h.title} className="highlight reveal">
-                <h4>{h.title}</h4>
+                <h3>{h.title}</h3>
                 <p>{h.text}</p>
               </div>
             ))}
@@ -629,17 +599,17 @@ export default function App() {
             <span className="label">Setup</span>
             <div className="ops">
               <div>
-                <h5>Quickstart</h5>
+                <h3>Quickstart</h3>
                 <div className="terminal">
                   <pre>{project.quickstart.map((l, i) => (
                     <div key={i} className={l.startsWith('#') ? 'dim' : undefined}>
-                      {!l.startsWith('#') && !l.startsWith('OBS') && <b>$ </b>}{l}
+                      {!l.startsWith('#') && !l.startsWith('OBS') && <b>{project.prompt || '$ '}</b>}{l}
                     </div>
                   ))}</pre>
                 </div>
               </div>
               <div>
-                <h5>Facts</h5>
+                <h3>Facts</h3>
                 <dl className="facts">
                   {project.facts.map(([k, v]) => (
                     <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
@@ -649,24 +619,9 @@ export default function App() {
             </div>
           </div>
 
-          {project.roadmap && (
-            <div className="sub reveal">
-              <span className="label">Roadmap</span>
-              <ol className="roadmap">
-                {project.roadmap.map(([t, st], i) => (
-                  <li key={t} className={`rm-${st}`}>
-                    <span className="rm-n">{i + 1}</span>
-                    <span className="rm-t">{t}</span>
-                    <span className="rm-s">{st}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-
           {project.previews && (
             <div className="sub shots reveal">
-              <span className="label">Interface · redrawn from the real UI</span>
+              <span className="label">Interface · illustrative sketches, not screenshots</span>
               <div className="shots-grid">
                 {project.previews.map((pv) => (
                   <figure key={pv.m} className={pv.wide ? 'wide' : undefined}>
@@ -679,7 +634,7 @@ export default function App() {
           )}
 
           <div className="sub reveal">
-            <span className="label">Commands</span>
+            <span className="label">{project.commandsLabel || 'Commands'}</span>
             <div className="cmd-grid">
               {project.commands.map(([cmd, desc]) => (
                 <div key={cmd} className="cmd-row">
@@ -719,7 +674,7 @@ export default function App() {
         <div className="reveal">
           {APPROACH.map(([title, text]) => (
             <div key={title} className="principle">
-              <h4>{title}</h4>
+              <h3>{title}</h3>
               <p>{text}</p>
             </div>
           ))}
@@ -742,6 +697,8 @@ export default function App() {
         </div>
       </Section>
 
+      </main>
+
       <footer className="footer shell">
         <Brand />
         <span>Open-source projects by Pylxyr. Vibe coded with AI.</span>
@@ -749,11 +706,17 @@ export default function App() {
           <a href={GITHUB} target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>
-          <a href="https://github.com/Pylxyr/PyxeeBot/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
-            Licenses
+          <a href={`${PROJECTS[0].repo}#license`} target="_blank" rel="noopener noreferrer">
+            PyxeeRadio licence ↗
+          </a>
+          <a href={`${PROJECTS[1].repo}#licences`} target="_blank" rel="noopener noreferrer">
+            Pyxee licence ↗
+          </a>
+          <a href={`${PROJECTS[2].repo}#license`} target="_blank" rel="noopener noreferrer">
+            PyxeeTB licence ↗
           </a>
         </div>
       </footer>
-    </main>
+    </>
   )
 }
