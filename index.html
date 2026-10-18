@@ -6,10 +6,10 @@
       (function () {
         try {
           var stored = localStorage.getItem('pyxeebot-theme');
-          var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       })();
     </script>
@@ -17,8 +17,8 @@
     <meta name="color-scheme" content="dark light" />
     <title>Pyxee Suite — PyxeeRadio, Pyxee and PyxeeTB</title>
     <meta name="description" content="Three open-source projects: PyxeeRadio (Twitch song requests played into OBS), PyxeeTB (Twitch chat bot) and Pyxee (music player for Windows). Self-hosted." />
-    <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11161b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eceff2" media="(prefers-color-scheme: light)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Pyxee Suite — PyxeeRadio, Pyxee and PyxeeTB" />
@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Red+Hat+Mono:wght@400;500&display=swap"
     />
   </head>
   <body>
