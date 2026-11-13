@@ -1,0 +1,180 @@
+/* The dial lives outside every chapter, so it always wears the neutral
+   world, inverted: an ultramarine bar with periwinkle ticks by day. */
+.dial {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 50;
+  width: min(680px, 100% - 2 * var(--gutter));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 8px 0 18px;
+  height: 58px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 10px 30px -12px rgb(10 14 80 / 0.55);
+}
+
+.dial-read {
+  flex: none;
+  width: 8.6em;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110, 'wght' 760;
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dial-track {
+  --p: 0;
+  position: relative;
+  flex: 1;
+  height: 42px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+/* short ticks every 8px, long ticks every 40px */
+.dial-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 18px;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 40px) bottom / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px) bottom / 100% 8px no-repeat;
+  opacity: 0.8;
+}
+
+.dial-st {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 560;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0.74;
+  transition: opacity 0.2s, font-variation-settings 0.3s;
+}
+
+.dial-st .short {
+  display: none;
+}
+
+.dial-st:hover,
+.dial-st[aria-current='true'] {
+  opacity: 1;
+  font-variation-settings: 'wdth' 130, 'wght' 800;
+}
+
+.dial-st:focus-visible {
+  outline-offset: 0;
+}
+
+.dial-needle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(var(--p) * 100%);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--signal);
+  pointer-events: none;
+  transition: transform 0.2s;
+}
+
+.dial-needle::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.dial-track.is-drag .dial-needle {
+  transform: scaleY(1.12);
+}
+
+.dial-theme {
+  flex: none;
+  padding: 8px 12px;
+  border: 1.5px solid currentColor;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.82rem;
+  line-height: 1;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dial-theme:hover,
+.dial-theme:focus-visible {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .dial-st .long {
+    display: none;
+  }
+  .dial-st .short {
+    display: inline;
+  }
+  .dial-read {
+    display: none;
+  }
+  .dial {
+    padding-left: 12px;
+    gap: 10px;
+  }
+}
+
+/* ------------------------------------------------------ static between */
+.grain {
+  --static: 0;
+  position: fixed;
+  inset: -20%;
+  z-index: 40;
+  pointer-events: none;
+  opacity: var(--static);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.28'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: static 0.5s steps(5) infinite;
+}
+
+@keyframes static {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-7%, 5%);
+  }
+  40% {
+    transform: translate(6%, -8%);
+  }
+  60% {
+    transform: translate(-4%, -3%);
+  }
+  80% {
+    transform: translate(8%, 6%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    display: none;
+  }
+}

@@ -1,0 +1,83 @@
+.rel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.rel-fig {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  overflow: visible;
+}
+
+.rel-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  transition: opacity 0.25s;
+}
+
+.rel-edge.dim {
+  opacity: 0.22;
+}
+
+/* the line carries a pulse only while you read about it */
+.rel-edge.flow {
+  stroke-dasharray: 3 14;
+  animation: flow 0.8s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+
+.rel-label {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110, 'wght' 760;
+  font-size: 22px;
+}
+
+.rel-list {
+  display: grid;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+.rel-list li {
+  padding-left: 22px;
+  border-left: 4px solid transparent;
+  transition: border-color 0.25s;
+}
+
+.rel-list li:hover {
+  border-left-color: var(--ink);
+}
+
+.rel-list .block-title {
+  margin-bottom: 8px;
+}
+
+.rel-list p {
+  max-width: 38em;
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .rel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rel-fig {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rel-edge.flow {
+    animation: none;
+  }
+}

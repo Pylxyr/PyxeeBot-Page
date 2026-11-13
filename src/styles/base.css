@@ -1,0 +1,463 @@
+/* =====================================================================
+   Pyxee Suite
+
+   Idea     A radio dial. The page is three stations you tune between.
+            Each project is a full colour world of its own, and the seams
+            between worlds are live waveforms that swell as you scroll.
+   Colour   The neutral world is two colours that swap roles with the
+            theme: ultramarine and pale periwinkle. PyxeeRadio is
+            vermilion, PyxeeTB is lavender, and Pyxee wears whichever of
+            its own 22 themes you pick.
+   Type     Anybody for display. Its width axis is the main effect: letters
+            stretch toward the pointer and titles widen as you scroll.
+            Literata for reading. Spline Sans Mono for commands only.
+   Motion   Three moments: the wordmark and contour field on load, titles
+            that widen with scroll, and waves between chapters. Everything
+            else answers something you did.
+   ===================================================================== */
+
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e8ebff;
+}
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c28f0;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1c28f0;
+}
+
+:root {
+  --ultra: #1c28f0;
+  --peri: #e8ebff;
+  --signal: #ff4f1f;
+
+  --bg: var(--peri);
+  --ink: var(--ultra);
+  --accent: var(--ultra);
+
+  --font-display: 'Anybody Variable', 'Arial Narrow', Impact, sans-serif;
+  --font-text: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Spline Sans Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --wave-h: clamp(56px, 9vw, 132px);
+  --measure: 62ch;
+
+  /* type scale, ratio 1.25 from 1.125rem */
+  --t-s: 0.9375rem;
+  --t-0: 1.125rem;
+  --t-1: 1.4rem;
+  --t-2: 1.75rem;
+  --t-3: clamp(1.9rem, 1.2rem + 2.6vw, 2.9rem);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: var(--ultra);
+  --ink: var(--peri);
+  --accent: var(--peri);
+  color-scheme: dark;
+}
+
+/* Derived tones are declared where --ink and --bg are, so each world
+   computes its own. */
+:root,
+.chapter {
+  --soft: color-mix(in srgb, var(--ink) 84%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 28%, var(--bg));
+  --wash: color-mix(in srgb, var(--ink) 9%, var(--bg));
+}
+
+/* ---------------------------------------------------------------- worlds */
+.w-radio {
+  --bg: #ff4f1f;
+  --ink: #1c0602;
+  --accent: #e8ebff;
+}
+
+.w-tb {
+  --bg: #cbbaff;
+  --ink: #1a0a4d;
+  --accent: #4a1fe0;
+}
+
+.w-pyxee {
+  --bg: #0c1017;
+  --ink: #e9eef5;
+  --accent: #c6f135;
+}
+
+/* ----------------------------------------------------------------- reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--t-0);
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -4rem;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ------------------------------------------------------------ typography */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 800;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+  font-optical-sizing: none;
+}
+
+.shell {
+  width: min(1240px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.lead {
+  font-size: var(--t-1);
+  line-height: 1.5;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.prose {
+  max-width: 40em;
+  text-wrap: pretty;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+/* the small heading that names a block of content */
+.block-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 90, 'wght' 700;
+  font-size: var(--t-2);
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.7em 1.15em;
+  border: 2px solid currentColor;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.25s ease;
+}
+
+/* the fill rises from below, the way a level meter does */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateY(0);
+}
+
+.btn.solid {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn.solid::before {
+  background: var(--bg);
+}
+
+.btn.solid:hover,
+.btn.solid:focus-visible {
+  color: var(--ink);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------- terminal */
+.term {
+  position: relative;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 20px clamp(16px, 3vw, 28px);
+  font-size: 0.86rem;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.term code {
+  display: block;
+  white-space: pre;
+  font-size: inherit;
+}
+
+.term .note {
+  opacity: 0.66;
+}
+
+.term .ps {
+  opacity: 0.66;
+  user-select: none;
+  margin-right: 0.8em;
+}
+
+.term .copy {
+  position: sticky;
+  float: right;
+  right: 0;
+  top: 0;
+  margin: -6px -6px 0 12px;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--bg) 55%, transparent);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.8rem;
+  background: var(--ink);
+  color: var(--bg);
+  transition: background 0.2s, color 0.2s;
+}
+
+.term .copy:hover,
+.term .copy:focus-visible {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- chapter */
+.chapter {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  padding-block: calc(var(--wave-h) + clamp(24px, 4vw, 56px)) clamp(80px, 12vw, 180px);
+  transition: --bg 0.9s ease, --ink 0.9s ease, --accent 0.9s ease;
+  scroll-margin-top: 0;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: calc(-1 * var(--wave-h) + 1px);
+  height: var(--wave-h);
+  fill: var(--bg);
+  pointer-events: none;
+}
+
+.chapter-title {
+  font-variation-settings: 'wdth' var(--wd, 140), 'wght' var(--wg, 850);
+  white-space: nowrap;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.sub {
+  margin-top: clamp(72px, 10vw, 140px);
+}
+
+.sub > .block-title {
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+@media (max-width: 900px) {
+  .chapter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------- foot */
+.foot {
+  position: relative;
+  padding-block: 0 140px;
+}
+
+.foot-mark {
+  white-space: nowrap;
+  font-variation-settings: 'wdth' 150, 'wght' 900;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: var(--t-s);
+}
+
+.foot-row p {
+  max-width: 46ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

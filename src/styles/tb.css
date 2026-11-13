@@ -1,0 +1,444 @@
+.tb-aside {
+  padding-top: 6px;
+}
+
+.tb-aside p + p {
+  margin-top: 12px;
+}
+
+/* ------------------------------------------------------------ chat sketch */
+.chat {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  min-width: 0;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--bg) 30%, transparent);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.92rem;
+}
+
+.chat-log {
+  height: 380px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--bg) 45%, transparent) transparent;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  font-family: var(--font-mono);
+}
+
+.chat-log li {
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-log b {
+  font-weight: 700;
+  margin-right: 0.7em;
+}
+
+.badge {
+  margin: 0 0.7em 0 -0.2em;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  font-style: normal;
+  font-size: 0.68rem;
+}
+
+.chat-log .is-bot {
+  color: color-mix(in srgb, var(--bg) 72%, var(--ink));
+}
+
+.chat-log .is-bot b {
+  color: var(--bg);
+}
+
+.chat-log .is-removed span {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.5;
+}
+
+.chat-log small {
+  display: block;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.chat-form {
+  display: flex;
+  margin-top: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.chat-form input::placeholder {
+  color: color-mix(in srgb, var(--bg) 58%, transparent);
+}
+
+.chat-form input:focus-visible {
+  outline: none;
+}
+
+.chat-form:focus-within {
+  border-color: var(--bg);
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
+}
+
+.chat-form button {
+  padding: 0 18px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 700;
+  font-size: 0.9rem;
+}
+
+.chat-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chat-hints button {
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--bg) 50%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  transition: background 0.18s, color 0.18s;
+}
+
+.chat-hints button:hover,
+.chat-hints button:focus-visible {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* side panel */
+.chat-side {
+  padding: 22px 24px 24px;
+  border-left: 1px solid color-mix(in srgb, var(--bg) 28%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.chat-side fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.chat-side legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 700;
+  font-size: 1rem;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.roles legend {
+  flex-basis: 100%;
+  float: left;
+}
+
+.roles label {
+  padding: 6px 12px;
+  border: 1.5px solid color-mix(in srgb, var(--bg) 50%, transparent);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.roles label.on {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--bg);
+}
+
+.roles label:has(input:focus-visible) {
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
+}
+
+.roles input,
+.switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.side-note {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.switch {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 6px 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.switch small {
+  display: block;
+  font-family: var(--font-text);
+  font-variation-settings: normal;
+  font-weight: 400;
+  font-size: 0.74rem;
+  opacity: 0.74;
+  margin-top: 1px;
+}
+
+.knob {
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid var(--bg);
+  transition: background 0.2s;
+}
+
+.knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  background: var(--bg);
+  transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.2s;
+}
+
+.switch input:checked + .knob {
+  background: var(--bg);
+}
+
+.switch input:checked + .knob::after {
+  transform: translateX(16px);
+  background: var(--ink);
+}
+
+.switch:has(input:focus-visible) .knob {
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
+}
+
+.hours label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 500;
+  font-size: 0.92rem;
+}
+
+.hours b {
+  font-variation-settings: 'wdth' 100, 'wght' 800;
+}
+
+.hours input[type='range'] {
+  width: 100%;
+  accent-color: var(--bg);
+  height: 22px;
+}
+
+.ranks {
+  display: grid;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.82rem;
+}
+
+.ranks li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-top: 1px solid color-mix(in srgb, var(--bg) 24%, transparent);
+  transition: background 0.2s, color 0.2s;
+}
+
+.ranks li.on {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .chat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chat-side {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--bg) 28%, transparent);
+  }
+  .chat-log {
+    height: 320px;
+  }
+}
+
+/* --------------------------------------------------------- command index */
+.idx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.idx-bar input[type='search'] {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 11px 14px;
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  font-size: 1rem;
+  appearance: none;
+}
+
+.idx-bar input[type='search']::placeholder {
+  color: var(--soft);
+  opacity: 0.8;
+}
+
+.idx-who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.idx-who button {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: background 0.2s, color 0.2s;
+}
+
+.idx-who button:hover {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.idx-who button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.idx-count {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.idx li {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.34fr) minmax(0, 1fr);
+  gap: 6px 28px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 2px solid var(--ink);
+}
+
+.idx li:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.idx-name {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem);
+  font-variation-settings: 'wdth' 90, 'wght' 800;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  transition: font-variation-settings 0.4s cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+
+.idx li:hover .idx-name {
+  font-variation-settings: 'wdth' 140, 'wght' 850;
+}
+
+.idx-name small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-text);
+  font-variation-settings: normal;
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--soft);
+}
+
+.idx-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.idx-body code {
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.idx-body small {
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+
+.idx-empty {
+  display: block !important;
+  color: var(--soft);
+}
+
+@media (max-width: 640px) {
+  .idx li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

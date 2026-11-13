@@ -1,6 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './App.css'
+import '@fontsource-variable/anybody/wdth.css'
+import '@fontsource-variable/literata/opsz.css'
+import '@fontsource-variable/spline-sans-mono/wght.css'
+import './styles/base.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
