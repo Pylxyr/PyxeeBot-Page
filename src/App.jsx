@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { MAP } from './tabs'
 import { navigate, useRoute } from './lib/route'
-import { applyWorld } from './lib/world'
-import { GITHUB, LICENCES, REPOS, THEMES } from './data'
+import { GITHUB, LICENCES, REPOS } from './data'
 import Hero from './components/Hero'
 import Radio from './components/Radio'
 import Pyxee from './components/Pyxee'
@@ -11,10 +10,6 @@ import Relate from './components/Relate'
 import Station from './components/Station'
 import Title from './components/Title'
 import Tuner from './components/Tuner'
-
-/* Text colour for each of Pyxee's theme schemes. Background and accent come
-   from the app's real theme list. */
-const FG = { dark: '#e9eef5', light: '#14171c' }
 
 function Together() {
   return (
@@ -45,10 +40,16 @@ export default function App() {
   const { station, tab } = route
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light')
   const [themeIdx, setThemeIdx] = useState(0)
+  const lastToggle = useRef(0)
   const [announce, setAnnounce] = useState('')
   const first = useRef(true)
 
+  /* The page changes colour as a whole, so the toggle waits a moment
+     between presses. Nobody can strobe it by clicking quickly. */
   const toggleTheme = useCallback(() => {
+    const now = performance.now()
+    if (now - lastToggle.current < 700) return
+    lastToggle.current = now
     setTheme((t) => {
       const next = t === 'dark' ? 'light' : 'dark'
       document.documentElement.setAttribute('data-theme', next)
@@ -61,15 +62,10 @@ export default function App() {
     })
   }, [])
 
-  /* The colour world follows the station. Pyxee's follows its theme picker. */
+  /* Each project has its own accent colour. Nothing else changes. */
   useEffect(() => {
-    if (station === 'pyxee') {
-      const [, scheme, bg, accent] = THEMES[themeIdx]
-      applyWorld('pyxee', { '--bg': bg, '--ink': FG[scheme], '--accent': accent })
-    } else {
-      applyWorld(station, null)
-    }
-  }, [station, themeIdx])
+    document.documentElement.dataset.world = station
+  }, [station])
 
   /* Name the page for the tab strip, history and screen readers. */
   useEffect(() => {
@@ -103,16 +99,15 @@ export default function App() {
           <p className="brand display" aria-hidden="true">Pyxee Suite</p>
           <Tuner station={station} />
           <div className="chrome-end">
-            {station === 'suite' ? (
-              <button
-                type="button"
-                className="theme-toggle"
-                onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'}
-              >
-                {theme === 'dark' ? 'Light' : 'Dark'}
-              </button>
-            ) : (
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'}
+            >
+              {theme === 'dark' ? 'Light' : 'Dark'}
+            </button>
+            {source && (
               <a className="theme-toggle" href={source} target="_blank" rel="noopener noreferrer">
                 Source<span className="visually-hidden"> on GitHub (opens in a new tab)</span>
               </a>

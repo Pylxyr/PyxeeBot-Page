@@ -118,6 +118,8 @@
   --surface: color-mix(in srgb, var(--ink) 9%, var(--bg));
   --surface2: color-mix(in srgb, var(--ink) 16%, var(--bg));
   --cut: 24px;
+  transition: --bg 0.6s ease, --ink 0.6s ease, --accent 0.6s ease;
+  background: var(--bg);
   position: relative;
   height: 480px;
   min-width: 0;

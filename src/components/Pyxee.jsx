@@ -9,6 +9,10 @@ import '../styles/pyxee.css'
 const BASE = import.meta.env.BASE_URL
 const LOGO = `${BASE}assets/logo-pyxee.png`
 
+/* Text colour for each theme scheme. Background and accent are the real
+   values from the app's built-in theme list. */
+const FG = { dark: '#e9eef5', light: '#14171c' }
+
 const LYRICS = [
   'The lights come on along the river',
   'Every window hums in blue',
@@ -51,7 +55,7 @@ const UPNEXT = [
 ]
 
 /* ---------------------------------------------------------------- the app */
-function AppSketch({ mode, playing, onToggle, t }) {
+function AppSketch({ mode, playing, onToggle, t, skin }) {
   const total = LYRICS.length * LINE_S
   const idx = Math.floor((t % total) / LINE_S)
   const prog = (t % total) / total
@@ -68,7 +72,7 @@ function AppSketch({ mode, playing, onToggle, t }) {
   )
 
   return (
-    <div className="app" data-mode={mode} role="group" aria-label="Sketch of the Pyxee window">
+    <div className="app" data-mode={mode} style={skin} role="group" aria-label="Sketch of the Pyxee window">
       {!compact && (
         <div className="app-mast" aria-hidden="true">
           <img src={LOGO} alt="" width="22" height="22" />
@@ -144,6 +148,21 @@ function Themes({ themeIdx, setThemeIdx }) {
   const live = useInView(sketch)
   const [name, scheme] = THEMES[themeIdx]
 
+  /* The sketch is a sizeable area, so a new theme is applied at most once
+     every 800 ms, however fast the swatches are pressed. */
+  const [applied, setApplied] = useState(themeIdx)
+  const lastApply = useRef(0)
+  useEffect(() => {
+    const wait = Math.max(0, lastApply.current + 800 - performance.now())
+    const id = setTimeout(() => {
+      lastApply.current = performance.now()
+      setApplied(themeIdx)
+    }, wait)
+    return () => clearTimeout(id)
+  }, [themeIdx])
+  const [, aScheme, aBg, aAccent] = THEMES[applied]
+  const skin = { '--bg': aBg, '--ink': FG[aScheme], '--accent': aAccent }
+
   useEffect(() => {
     if (!live || !playing || reducedMotion()) return
     const id = setInterval(() => setT((v) => v + 0.4), 400)
@@ -155,8 +174,8 @@ function Themes({ themeIdx, setThemeIdx }) {
       <div className="themes">
         <h3 className="block-title">Pick a theme</h3>
         <p className="soft" style={{ fontSize: 'var(--t-s)', margin: '8px 0 18px', maxWidth: '36em' }}>
-          These are Pyxee’s 22 built-in themes. The whole page follows your pick, with a slow fade. Match system, Color from
-          album art and your own themes are in the app, under Settings, then Appearance.
+          These are Pyxee’s 22 built-in themes. The window sketch below follows your pick. Match system, Color from album art and your
+          own themes are in the app, under Settings, then Appearance.
         </p>
         <div className="swatches" role="group" aria-label="Built-in themes">
           {THEMES.map(([n, s, b, a], i) => (
@@ -185,7 +204,7 @@ function Themes({ themeIdx, setThemeIdx }) {
             </button>
           ))}
         </div>
-        <AppSketch mode={mode} playing={playing} onToggle={() => setPlaying((p) => !p)} t={t} />
+        <AppSketch mode={mode} playing={playing} onToggle={() => setPlaying((p) => !p)} t={t} skin={skin} />
         <p className="soft sketch-note">
           A sketch, not a screenshot. The layout follows the app: tabs for Home, Explore, Library and Queue, the page, and a
           player deck, with a queue lane on very wide windows and a dock above a bottom bar on narrow ones.

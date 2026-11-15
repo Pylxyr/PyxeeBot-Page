@@ -184,7 +184,9 @@ export default function Field({ pointer, theme }) {
       gl.uniform1f(U.uIntro, state.intro)
       gl.uniform1f(U.uScroll, window.scrollY)
       gl.uniform3f(U.uBg, c.bg[0], c.bg[1], c.bg[2])
-      gl.uniform3f(U.uInk, c.ink[0], c.ink[1], c.ink[2])
+      /* contour lines are drawn at 42% of the full contrast, so the
+         background stays quiet behind the text */
+      gl.uniform3f(U.uInk, c.bg[0] + (c.ink[0] - c.bg[0]) * 0.42, c.bg[1] + (c.ink[1] - c.bg[1]) * 0.42, c.bg[2] + (c.ink[2] - c.bg[2]) * 0.42)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 

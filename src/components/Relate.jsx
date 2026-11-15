@@ -6,9 +6,9 @@ import '../styles/relate.css'
    projects work together, so the picture says the answer before the text. */
 
 const NODE = {
-  PyxeeTB: { x: 96, y: 96, fill: '#cbbaff', ring: '#1a0a4d' },
-  PyxeeRadio: { x: 324, y: 96, fill: '#ff4f1f', ring: '#1c0602' },
-  Pyxee: { x: 210, y: 300, fill: '#0c1017', ring: '#c6f135' },
+  PyxeeTB: { x: 96, y: 96, accent: 'var(--c-tb)' },
+  PyxeeRadio: { x: 324, y: 96, accent: 'var(--c-radio)' },
+  Pyxee: { x: 210, y: 300, accent: 'var(--c-pyxee)' },
 }
 const WIDTH = { strong: 12, medium: 6, thin: 2.5 }
 
@@ -44,7 +44,7 @@ export default function Relate() {
             })}
             {Object.entries(NODE).map(([name, n]) => (
               <g key={name} transform={`translate(${n.x} ${n.y})`}>
-                <circle r="40" fill={n.fill} stroke={n.ring} strokeWidth="5" />
+                <circle r="40" style={{ fill: `color-mix(in srgb, ${n.accent} 22%, var(--bg))`, stroke: n.accent }} strokeWidth="5" />
                 <text y={name === 'Pyxee' ? 76 : -56} textAnchor="middle" className="rel-label">
                   {name}
                 </text>

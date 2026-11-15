@@ -54,6 +54,7 @@
 
 .wm-1 {
   justify-content: flex-end;
+  color: var(--accent);
 }
 
 .ch {
@@ -87,8 +88,6 @@
 }
 
 .station {
-  --wbg: var(--ink);
-  --wink: var(--bg);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -103,16 +102,16 @@
 }
 
 .st-radio {
-  --wbg: #ff4f1f;
-  --wink: #1c0602;
+  --st: var(--c-radio);
 }
 .st-pyxee {
-  --wbg: #0c1017;
-  --wink: #c6f135;
+  --st: var(--c-pyxee);
 }
 .st-tb {
-  --wbg: #cbbaff;
-  --wink: #1a0a4d;
+  --st: var(--c-tb);
+}
+.st-relate {
+  --st: var(--c-suite);
 }
 
 .station::before {
@@ -120,7 +119,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--wbg);
+  background: color-mix(in srgb, var(--st, var(--accent)) 14%, var(--bg));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.15, 1);
@@ -128,7 +127,7 @@
 
 .station:hover,
 .station:focus-visible {
-  color: var(--wink);
+  color: var(--st, var(--ink));
   padding-left: 16px;
   text-decoration: none;
 }

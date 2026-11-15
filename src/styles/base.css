@@ -4,45 +4,61 @@
    Idea     A radio dial. The page is four stations and you tune between
             them. One station is open at a time, each with a few tabs, and
             the colour of the whole page is the station's world.
-   Colour   The neutral world is two colours that swap roles with the
-            theme: ultramarine and pale periwinkle. PyxeeRadio is
-            vermilion, PyxeeTB is lavender, and Pyxee wears whichever of
-            its own 22 themes you pick.
+   Colour   Calm and simple: two neutrals that swap with the light and
+            dark theme, and one soft accent for each project. Pyxee's own
+            22 themes recolour only the app sketch, not the page.
    Type     Anybody for display. Its width axis is the main effect: letters
             stretch toward the pointer and titles widen when you arrive.
             Literata for reading. Spline Sans Mono for commands only.
    Motion   Slow and one thing at a time: the wordmark and contour field
-            on the overview, a station title that widens on arrival, and a
-            slow fade between colour worlds. Nothing flashes, nothing moves
-            on its own after load, and colour changes are rate limited in
-            code (src/lib/world.js). Everything else answers something you
-            did.
+            on the overview, and a station title that widens on arrival.
+            Nothing flashes and nothing moves on its own after load.
+            Colour changes are slow fades, and the two places a person can
+            change a large area of colour (the theme toggle and Pyxee's
+            theme picker) are rate limited. Everything else answers
+            something you did.
    ===================================================================== */
 
 @property --bg {
   syntax: '<color>';
   inherits: true;
-  initial-value: #e8ebff;
+  initial-value: #f6f7f9;
 }
 @property --ink {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1c28f0;
+  initial-value: #1d2127;
 }
 @property --accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: #1c28f0;
+  initial-value: #3d4fc0;
 }
 
+/* The palette is deliberately small. Two neutrals that swap with the theme,
+   and one soft accent per project. The accents are only used for small
+   things (the open tab, headings, links, the needle), never as backgrounds. */
 :root {
-  --ultra: #1c28f0;
-  --peri: #e8ebff;
-  --signal: #ff4f1f;
+  --bg: #f6f7f9;
+  --ink: #1d2127;
 
-  --bg: var(--peri);
-  --ink: var(--ultra);
-  --accent: var(--ultra);
+  /* accents on the page, tuned to read well on the light background */
+  --c-suite: #3d4fc0;
+  --c-radio: #a23c09;
+  --c-pyxee: #3f6a14;
+  --c-tb: #5a3fc7;
+  --accent: var(--c-suite);
+
+  /* the same accents on the dark screens used for terminals and demos */
+  --d-suite: #a3b0ff;
+  --d-radio: #ff9a6c;
+  --d-pyxee: #bddf63;
+  --d-tb: #bfb0ff;
+  --screen-accent: var(--d-suite);
+
+  /* terminals and demo windows are dark in both themes */
+  --screen-bg: #12151a;
+  --screen-ink: #e6e9ee;
 
   --font-display: 'Anybody Variable', 'Arial Narrow', Impact, sans-serif;
   --font-text: 'Literata Variable', Georgia, 'Times New Roman', serif;
@@ -64,43 +80,56 @@
 }
 
 [data-theme='dark'] {
-  --bg: var(--ultra);
-  --ink: var(--peri);
-  --accent: var(--peri);
+  --bg: #15181d;
+  --ink: #e8eaee;
+  --c-suite: #a3b0ff;
+  --c-radio: #ff9a6c;
+  --c-pyxee: #bddf63;
+  --c-tb: #bfb0ff;
+  --screen-bg: #0b0d10;
   color-scheme: dark;
 }
 
-/* Derived tones are declared where --ink and --bg are, so each world
-   computes its own. */
-:root {
-  --soft: color-mix(in srgb, var(--ink) 84%, var(--bg));
-  --line: color-mix(in srgb, var(--ink) 28%, var(--bg));
-  --wash: color-mix(in srgb, var(--ink) 9%, var(--bg));
+/* Derived tones are declared where --ink and --bg are. Anything that
+   re-declares those two re-declares these as well. */
+:root,
+.slab,
+.term,
+.app {
+  --soft: color-mix(in srgb, var(--ink) 80%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 24%, var(--bg));
+  --wash: color-mix(in srgb, var(--ink) 7%, var(--bg));
 }
 
-/* ---------------------------------------------------------------- worlds
-   The world is set on <html> by src/lib/world.js, so the page and the area
-   behind it change together. The fade is slow on purpose. */
+/* Terminals and demo windows: a dark screen in both themes. Their rules
+   draw the screen with --ink and the text with --bg, so in here the two
+   are set the way round that gives a dark surface and light text. */
+.slab,
+.term {
+  --bg: var(--screen-ink);
+  --ink: var(--screen-bg);
+  --accent: var(--screen-accent);
+}
+
+/* ------------------------------------------------------------------ worlds
+   Each project has its own accent. Only the accent changes between them. */
 html {
-  transition: --bg 0.9s ease, --ink 0.9s ease, --accent 0.9s ease;
+  transition: --bg 0.5s ease, --ink 0.5s ease, --accent 0.4s ease;
 }
 
 html[data-world='radio'] {
-  --bg: #ff4f1f;
-  --ink: #1c0602;
-  --accent: #e8ebff;
-}
-
-html[data-world='tb'] {
-  --bg: #cbbaff;
-  --ink: #1a0a4d;
-  --accent: #4a1fe0;
+  --accent: var(--c-radio);
+  --screen-accent: var(--d-radio);
 }
 
 html[data-world='pyxee'] {
-  --bg: #0c1017;
-  --ink: #e9eef5;
-  --accent: #c6f135;
+  --accent: var(--c-pyxee);
+  --screen-accent: var(--d-pyxee);
+}
+
+html[data-world='tb'] {
+  --accent: var(--c-tb);
+  --screen-accent: var(--d-tb);
 }
 
 /* ----------------------------------------------------------------- reset */

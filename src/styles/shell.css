@@ -14,8 +14,9 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 -1px var(--line);
 }
 
 .chrome-in {
@@ -39,24 +40,30 @@
   margin-left: auto;
 }
 
+.chrome-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 14px;
-  border: 1.5px solid currentColor;
+  border: 1.5px solid var(--line);
   font-family: var(--font-display);
   font-variation-settings: 'wdth' 100, 'wght' 600;
   font-size: 0.85rem;
   line-height: 1;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  background: var(--bg);
-  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--wash);
 }
 
 /* ------------------------------------------------------------------- tuner */
@@ -79,7 +86,7 @@
   font-size: 1rem;
   line-height: 1;
   text-decoration: none;
-  opacity: 0.92;
+  opacity: 0.8;
   white-space: nowrap;
   transition: opacity 0.2s, font-variation-settings 0.3s;
 }
@@ -123,7 +130,7 @@
   height: 4px;
   width: var(--nw, 0);
   transform: translateX(var(--nx, 0));
-  background: var(--signal);
+  background: var(--accent);
   pointer-events: none;
   opacity: 0;
 }
@@ -253,9 +260,9 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 0;
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--ink);
-    color: var(--bg);
-    box-shadow: 0 -1px color-mix(in srgb, var(--bg) 30%, transparent);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: inset 0 1px var(--line);
   }
 
   .stop {
