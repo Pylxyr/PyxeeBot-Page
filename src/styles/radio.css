@@ -454,3 +454,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.notes-stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.path-replay {
+  margin-top: clamp(28px, 4vw, 48px);
+}

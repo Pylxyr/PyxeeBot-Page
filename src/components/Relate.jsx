@@ -1,7 +1,5 @@
 import { useState } from 'react'
 import { RELATIONS } from '../data'
-import Title from './Title'
-import Wave from './Wave'
 import '../styles/relate.css'
 
 /* Three nodes, three lines. A line's weight is how closely the two
@@ -25,12 +23,8 @@ export default function Relate() {
   const [on, setOn] = useState(null)
 
   return (
-    <section id="relate" className="chapter relate" aria-labelledby="relate-title">
-      <Wave seed={5.2} />
-      <div className="shell">
-        <Title id="relate-title" maxVh={20}>How they relate</Title>
-
-        <div className="rel-grid">
+    <div className="relate">
+      <div className="rel-grid">
           <svg className="rel-fig" viewBox="0 0 420 380" role="img" aria-label="PyxeeTB and PyxeeRadio are joined by a heavy line, PyxeeRadio and Pyxee by a medium line, and PyxeeTB and Pyxee by a thin one.">
             {RELATIONS.map((r, i) => {
               const a = NODE[r.a]
@@ -60,7 +54,7 @@ export default function Relate() {
 
           <ul className="rel-list">
             {RELATIONS.map((r, i) => (
-              <li key={r.a + r.b} onMouseEnter={() => setOn(i)} onMouseLeave={() => setOn(null)}>
+              <li key={r.a + r.b} tabIndex={0} onMouseEnter={() => setOn(i)} onMouseLeave={() => setOn(null)} onFocus={() => setOn(i)} onBlur={() => setOn(null)}>
                 <h3 className="block-title">
                   {r.a} and {r.b}
                 </h3>
@@ -68,8 +62,7 @@ export default function Relate() {
               </li>
             ))}
           </ul>
-        </div>
       </div>
-    </section>
+    </div>
   )
 }

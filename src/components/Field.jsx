@@ -147,7 +147,7 @@ export default function Field({ pointer, theme }) {
     let w = 0
     let h = 0
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1)
       const r = cv.getBoundingClientRect()
       w = Math.max(2, Math.round(r.width * dpr))
       h = Math.max(2, Math.round(r.height * dpr))
@@ -171,7 +171,7 @@ export default function Field({ pointer, theme }) {
     function draw(dt) {
       const c = colors.current
       if (c.tbg) {
-        const k = still ? 1 : Math.min(1, dt * 5)
+        const k = still ? 1 : Math.min(1, dt * 10)
         for (let i = 0; i < 3; i++) {
           c.bg[i] += (c.tbg[i] - c.bg[i]) * k
           c.ink[i] += (c.tink[i] - c.ink[i]) * k
@@ -191,11 +191,21 @@ export default function Field({ pointer, theme }) {
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
     io.observe(cv)
 
+    /* The page fades between colour worlds, so follow the live values a few
+       times a second instead of reading them once. The field is drawn at
+       about 30 frames a second, which is plenty for slow contours. */
+    let lastRead = 0
     const tick = () => {
       const now = performance.now()
+      if (now - last < 32) return
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       if (!visible || document.hidden) return
+      if (now - lastRead > 120) {
+        lastRead = now
+        colors.current.tbg = readColor(cv.parentElement, '--bg')
+        colors.current.tink = readColor(cv.parentElement, '--ink')
+      }
       state.t += dt
       state.intro = Math.min(1, state.intro + dt / 2.2)
       const p = pointer.current

@@ -1,11 +1,11 @@
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--chrome-h) - var(--bar-h));
   display: flex;
   background: var(--bg);
   color: var(--ink);
   overflow: clip;
-  padding-bottom: 120px;
+  padding-bottom: clamp(24px, 4vh, 48px);
 }
 
 .field {

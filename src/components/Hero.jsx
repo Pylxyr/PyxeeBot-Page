@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { gsap, reducedMotion, scrollToEl } from '../lib/motion'
+import { gsap, reducedMotion } from '../lib/motion'
+import { navigate } from '../lib/route'
 import { measureEm } from '../lib/hooks'
 import { STATIONS, SUITE } from '../data'
 import Field from './Field'
@@ -114,8 +115,7 @@ function Wordmark({ pointer }) {
 
   let k = 0
   return (
-    <h1 className="wordmark display" ref={root}>
-      <span className="visually-hidden">Pyxee Suite</span>
+    <p className="wordmark display" ref={root} aria-hidden="true">
       {LINES.map((line, li) => (
         <span className={`wm-line wm-${li}`} key={line} aria-hidden="true">
           {line.split('').map((c) => {
@@ -128,7 +128,7 @@ function Wordmark({ pointer }) {
           })}
         </span>
       ))}
-    </h1>
+    </p>
   )
 }
 
@@ -157,15 +157,13 @@ export default function Hero({ theme }) {
   }, [])
 
   const go = (e, id) => {
-    const target = document.getElementById(id)
-    if (!target) return
     e.preventDefault()
-    scrollToEl(target)
-    history.replaceState(null, '', `#${id}`)
+    if (id === 'relate') navigate('suite', 'together')
+    else navigate(id)
   }
 
   return (
-    <header className="hero" id="top" ref={host}>
+    <div className="hero" ref={host}>
       <Field pointer={pointer} theme={theme} />
       <div className="shell hero-inner">
         <Wordmark pointer={pointer} />
@@ -178,9 +176,13 @@ export default function Hero({ theme }) {
                 <span className="st-job">{s.job}</span>
               </a>
             ))}
+            <a href="#relate" className="station st-relate" onClick={(e) => go(e, 'relate')}>
+              <span className="st-name display">How they relate</span>
+              <span className="st-job">What connects them, and what does not</span>
+            </a>
           </nav>
         </div>
       </div>
-    </header>
+    </div>
   )
 }

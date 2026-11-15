@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
-import { ScrollTrigger, reducedMotion } from '../lib/motion'
+import { gsap, reducedMotion } from '../lib/motion'
 import { RADIO } from '../data'
 import { copyText, useInView } from '../lib/hooks'
-import Title from './Title'
-import Wave from './Wave'
+import { navigate } from '../lib/route'
 import Term from './Term'
 import '../styles/radio.css'
 
@@ -264,6 +263,10 @@ function SignalPath() {
     return () => ro.disconnect()
   }, [])
 
+  const [run, setRun] = useState(0)
+  const tween = useRef(null)
+
+  /* The signal travels the path once on arrival, and again on request. */
   useEffect(() => {
     const p = path.current
     if (!p || !geo.d) return
@@ -279,16 +282,11 @@ function SignalPath() {
       paint(1)
       return
     }
+    const state = { v: 0 }
     paint(0)
-    const st = ScrollTrigger.create({
-      trigger: ol.current,
-      start: 'top 62%',
-      end: 'bottom 58%',
-      scrub: 0.4,
-      onUpdate: (self) => paint(self.progress),
-    })
-    return () => st.kill()
-  }, [geo.d])
+    tween.current = gsap.to(state, { v: 1, duration: 3.4, delay: 0.3, ease: 'power1.inOut', onUpdate: () => paint(state.v) })
+    return () => tween.current?.kill()
+  }, [geo.d, run])
 
   return (
     <div className="path-wrap">
@@ -306,6 +304,11 @@ function SignalPath() {
           </li>
         ))}
       </ol>
+      {!reducedMotion() && (
+        <button type="button" className="btn path-replay" onClick={() => setRun((n) => n + 1)}>
+          Send it again
+        </button>
+      )}
     </div>
   )
 }
@@ -334,51 +337,14 @@ function Address({ label, url }) {
   )
 }
 
-export default function Radio() {
-  return (
-    <section id="radio" className="chapter w-radio" aria-labelledby="radio-title">
-      <Wave seed={1.3} />
-      <div className="shell">
-        <Title id="radio-title">PyxeeRadio</Title>
-
-        <div className="chapter-grid">
-          <div>
-            <p className="lead">{RADIO.lead}</p>
-            <div className="prose" style={{ marginTop: 20 }}>
-              <p>{RADIO.second}</p>
-              <p className="soft" style={{ fontSize: 'var(--t-s)' }}>
-                Version {RADIO.version}. {RADIO.stack}
-              </p>
-            </div>
-            <div className="btn-row" style={{ marginTop: 28 }}>
-              <a className="btn solid" href={RADIO.releases} target="_blank" rel="noopener noreferrer">
-                Download for Windows<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-              <a className="btn" href="https://github.com/Pylxyr/PyxeeRadio" target="_blank" rel="noopener noreferrer">
-                Source on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
-          <RequestLine />
-        </div>
-
-        <div className="sub">
-          <h3 className="block-title">From chat to your stream</h3>
-          <SignalPath />
-        </div>
-
-        <div className="sub">
-          <h3 className="block-title">What it does</h3>
-          <div className="notes">
-            {RADIO.notes.map((n) => (
-              <div key={n.title}>
-                <h4 className="note-title display">{n.title}</h4>
-                <p>{n.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
+export default function Radio({ tab }) {
+  if (tab === 'try') {
+    return (
+      <>
+        <p className="prose soft" style={{ marginBottom: 24 }}>
+          A sketch of the bot in a Twitch chat, running in your browser. Type a request, or press a hint.
+        </p>
+        <RequestLine />
         <div className="sub">
           <h3 className="block-title">Chat commands</h3>
           <p className="soft prose" style={{ marginBottom: 20 }}>
@@ -398,47 +364,95 @@ export default function Radio() {
             ))}
           </dl>
         </div>
+      </>
+    )
+  }
 
-        <div className="sub setup">
+  if (tab === 'how') {
+    return (
+      <>
+        <h3 className="block-title">From chat to your stream</h3>
+        <p className="prose soft" style={{ margin: '12px 0 8px' }}>
+          Six stops, in order. Every request takes this route.
+        </p>
+        <SignalPath />
+      </>
+    )
+  }
+
+  if (tab === 'setup') {
+    return (
+      <div className="setup">
+        <div>
+          <h3 className="block-title">Install and run</h3>
+          <Term lines={RADIO.quickstart} label="Install PyxeeRadio from source" />
+          <h3 className="block-title" style={{ marginTop: 40 }}>
+            Add it to OBS
+          </h3>
+          <div className="addrs">
+            {RADIO.obs.map(([label, url]) => (
+              <Address key={url} label={label} url={url} />
+            ))}
+          </div>
+          <p className="soft" style={{ fontSize: 'var(--t-s)', marginTop: 14 }}>
+            Change the port in Settings, Network, if 8098 is taken, and update both sources to match.
+          </p>
+        </div>
+        <dl className="facts">
           <div>
-            <h3 className="block-title">Install and run</h3>
-            <Term lines={RADIO.quickstart} label="Install PyxeeRadio from source" />
-            <h3 className="block-title" style={{ marginTop: 40 }}>
-              Add it to OBS
-            </h3>
-            <div className="addrs">
-              {RADIO.obs.map(([label, url]) => (
-                <Address key={url} label={label} url={url} />
-              ))}
-            </div>
-            <p className="soft" style={{ fontSize: 'var(--t-s)', marginTop: 14 }}>
-              Change the port in Settings, Network, if 8098 is taken, and update both sources to match.
+            <dt>You need</dt>
+            <dd>{RADIO.needs}</dd>
+          </div>
+          <div>
+            <dt>Privacy</dt>
+            <dd>{RADIO.privacy}</dd>
+          </div>
+          <div>
+            <dt>Limits</dt>
+            <dd>{RADIO.limits}</dd>
+          </div>
+          <div>
+            <dt>Settings folder</dt>
+            <dd>{RADIO.folder}</dd>
+          </div>
+          <div>
+            <dt>Licence</dt>
+            <dd>{RADIO.licence}</dd>
+          </div>
+        </dl>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      <div className="chapter-grid">
+        <div>
+          <p className="lead">{RADIO.lead}</p>
+          <div className="prose" style={{ marginTop: 20 }}>
+            <p>{RADIO.second}</p>
+            <p className="soft" style={{ fontSize: 'var(--t-s)' }}>
+              Version {RADIO.version}. {RADIO.stack}
             </p>
           </div>
-          <dl className="facts">
-            <div>
-              <dt>You need</dt>
-              <dd>{RADIO.needs}</dd>
+          <div className="btn-row" style={{ marginTop: 28 }}>
+            <a className="btn solid" href={RADIO.releases} target="_blank" rel="noopener noreferrer">
+              Download for Windows<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <button type="button" className="btn" onClick={() => navigate('radio', 'try')}>
+              Try the request line
+            </button>
+          </div>
+        </div>
+        <div className="notes notes-stack">
+          {RADIO.notes.map((n) => (
+            <div key={n.title}>
+              <h4 className="note-title display">{n.title}</h4>
+              <p>{n.text}</p>
             </div>
-            <div>
-              <dt>Privacy</dt>
-              <dd>{RADIO.privacy}</dd>
-            </div>
-            <div>
-              <dt>Limits</dt>
-              <dd>{RADIO.limits}</dd>
-            </div>
-            <div>
-              <dt>Settings folder</dt>
-              <dd>{RADIO.folder}</dd>
-            </div>
-            <div>
-              <dt>Licence</dt>
-              <dd>{RADIO.licence}</dd>
-            </div>
-          </dl>
+          ))}
         </div>
       </div>
-    </section>
+    </>
   )
 }

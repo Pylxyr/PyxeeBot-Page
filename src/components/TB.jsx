@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { TB as DATA, TB_COMMANDS, TB_RANKS, TB_WHO, REPOS } from '../data'
+import { TB as DATA, TB_COMMANDS, TB_RANKS, TB_WHO } from '../data'
 import { useInView } from '../lib/hooks'
 import { reducedMotion } from '../lib/motion'
-import Title from './Title'
-import Wave from './Wave'
+import { navigate } from '../lib/route'
 import Term from './Term'
 import '../styles/tb.css'
 
@@ -416,100 +415,104 @@ function CommandIndex() {
 
 /* ------------------------------------------------------------------ */
 
-export default function TB() {
-  return (
-    <section id="tb" className="chapter w-tb" aria-labelledby="tb-title">
-      <Wave seed={3.9} />
-      <div className="shell">
-        <Title id="tb-title" maxVh={26}>PyxeeTB</Title>
+export default function TB({ tab }) {
+  if (tab === 'try') {
+    return (
+      <>
+        <p className="prose soft" style={{ marginBottom: 22 }}>
+          A sketch of the bot’s moderation and points, running in your browser with the rules from its source. Post a link,
+          shout, switch role, and move the watch-time slider to climb the ranks.
+        </p>
+        <ChatSketch />
+      </>
+    )
+  }
 
-        <div className="chapter-grid">
-          <div>
-            <p className="lead">{DATA.lead}</p>
-            <div className="prose" style={{ marginTop: 20 }}>
-              <p>{DATA.second}</p>
-              <p className="soft" style={{ fontSize: 'var(--t-s)' }}>{DATA.stack}</p>
-            </div>
-            <div className="btn-row" style={{ marginTop: 28 }}>
-              <a className="btn solid" href={DATA.commandsPage} target="_blank" rel="noopener noreferrer">
-                Public commands page<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-              <a className="btn" href={REPOS.tb} target="_blank" rel="noopener noreferrer">
-                Source on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
-          <div className="prose tb-aside">
-            <p>{DATA.custom}</p>
-            <p className="soft" style={{ fontSize: 'var(--t-s)' }}>
-              There are {TB_COMMANDS.length} built-in commands. {TB_COMMANDS.filter((c) => c[3] !== 'Broadcaster only').length} are
-              listed on the public page, and the {TB_COMMANDS.filter((c) => c[3] === 'Broadcaster only').length} that manage custom
-              commands are not.
-            </p>
-          </div>
-        </div>
+  if (tab === 'commands') {
+    return (
+      <>
+        <p className="prose soft" style={{ marginBottom: 20 }}>
+          There are {TB_COMMANDS.length} built-in commands. {TB_COMMANDS.filter((c) => c[3] !== 'Broadcaster only').length} are
+          listed on the public page, and the {TB_COMMANDS.filter((c) => c[3] === 'Broadcaster only').length} that manage custom
+          commands are not.
+        </p>
+        <CommandIndex />
+      </>
+    )
+  }
 
-        <div className="sub">
-          <h3 className="block-title">Try the chat</h3>
-          <p className="prose soft" style={{ marginBottom: 22 }}>
-            A sketch of the bot’s moderation and points, running in your browser with the rules from its source. Post a link,
-            shout, switch role, and move the watch-time slider to climb the ranks.
+  if (tab === 'setup') {
+    return (
+      <div className="setup">
+        <div>
+          <h3 className="block-title">Install and run</h3>
+          <p className="prose" style={{ margin: '16px 0 18px' }}>{DATA.config}</p>
+          <Term lines={DATA.quickstart} label="Install PyxeeTB" />
+          <p className="soft" style={{ fontSize: 'var(--t-s)', marginTop: 14 }}>
+            Licence: {DATA.licence} Python 3.11 or newer, on a Linux server. setup.sh assumes Ubuntu or Debian.
           </p>
-          <ChatSketch />
         </div>
+        <dl className="facts">
+          {DATA.hosting.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )
+  }
 
-        <div className="sub">
-          <h3 className="block-title">What it does</h3>
-          <div className="notes">
-            <div>
-              <h4 className="note-title display">Points and ranks</h4>
-              <p>{DATA.points}</p>
-            </div>
-            <div>
-              <h4 className="note-title display">Chat filters</h4>
-              <p>
-                {DATA.filters.note} {DATA.filters.escalation}
-              </p>
-            </div>
-            <div>
-              <h4 className="note-title display">Chat overlay</h4>
-              <p>{DATA.overlay}</p>
-            </div>
-            <div>
-              <h4 className="note-title display">Alerts and tools</h4>
-              <p>
-                Follow, sub, cheer and raid announcements are optional and off by default, and Hype Train progress joins them.
-                Add native Predictions and polls, timers, counters, quotes, a viewer queue and giveaways. Anything that needs an
-                extra Twitch permission quietly stays off without it.
-              </p>
-            </div>
+  return (
+    <>
+      <div className="chapter-grid">
+        <div>
+          <p className="lead">{DATA.lead}</p>
+          <div className="prose" style={{ marginTop: 20 }}>
+            <p>{DATA.second}</p>
+            <p className="soft" style={{ fontSize: 'var(--t-s)' }}>{DATA.stack}</p>
+          </div>
+          <div className="btn-row" style={{ marginTop: 28 }}>
+            <a className="btn solid" href={DATA.commandsPage} target="_blank" rel="noopener noreferrer">
+              Public commands page<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <button type="button" className="btn" onClick={() => navigate('tb', 'try')}>
+              Try the chat
+            </button>
           </div>
         </div>
-
-        <div className="sub">
-          <h3 className="block-title">Every command</h3>
-          <CommandIndex />
-        </div>
-
-        <div className="sub setup">
-          <div>
-            <h3 className="block-title">Install and run</h3>
-            <p className="prose" style={{ margin: '16px 0 18px' }}>{DATA.config}</p>
-            <Term lines={DATA.quickstart} label="Install PyxeeTB" />
-            <p className="soft" style={{ fontSize: 'var(--t-s)', marginTop: 14 }}>
-              Licence: {DATA.licence} Python 3.11 or newer, on a Linux server. setup.sh assumes Ubuntu or Debian.
-            </p>
-          </div>
-          <dl className="facts">
-            {DATA.hosting.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="prose tb-aside">
+          <p>{DATA.custom}</p>
         </div>
       </div>
-    </section>
+      <div className="sub">
+        <h3 className="block-title">What it does</h3>
+        <div className="notes">
+          <div>
+            <h4 className="note-title display">Points and ranks</h4>
+            <p>{DATA.points}</p>
+          </div>
+          <div>
+            <h4 className="note-title display">Chat filters</h4>
+            <p>
+              {DATA.filters.note} {DATA.filters.escalation}
+            </p>
+          </div>
+          <div>
+            <h4 className="note-title display">Chat overlay</h4>
+            <p>{DATA.overlay}</p>
+          </div>
+          <div>
+            <h4 className="note-title display">Alerts and tools</h4>
+            <p>
+              Follow, sub, cheer and raid announcements are optional and off by default, and Hype Train progress joins them.
+              Add native Predictions and polls, timers, counters, quotes, a viewer queue and giveaways. Anything that needs an
+              extra Twitch permission quietly stays off without it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
   )
 }

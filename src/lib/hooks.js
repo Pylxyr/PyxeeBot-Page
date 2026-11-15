@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { gsap, ScrollTrigger, reducedMotion } from './motion'
+import { gsap, reducedMotion } from './motion'
 
 /* True while the element is on screen. Used to stop timers off screen. */
 export function useInView(ref, margin = '120px') {
@@ -14,30 +14,6 @@ export function useInView(ref, margin = '120px') {
     io.observe(el)
     return () => io.disconnect()
   }, [ref, margin])
-  return seen
-}
-
-/* True the first time the element has been mostly on screen. */
-export function useSeenOnce(ref, threshold = 0.35) {
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setSeen(true)
-      return
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true)
-          io.disconnect()
-        }
-      },
-      { threshold },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [ref, threshold])
   return seen
 }
 
@@ -107,7 +83,8 @@ export function useFit(ref, text, { wdth = 140, wght = 850, maxVh = 26, fill = 1
   }, [ref, text, wdth, wght, maxVh, fill])
 }
 
-/* A chapter title that widens as it scrolls into the middle of the screen. */
+/* A station title that widens from a narrow cut to its full width once,
+   when the station is tuned in. It plays on arrival, not on scroll. */
 export function useStretch(ref, { from = 56, to = 140, fromW = 500, toW = 850 } = {}) {
   useEffect(() => {
     const el = ref.current
@@ -117,26 +94,27 @@ export function useStretch(ref, { from = 56, to = 140, fromW = 500, toW = 850 } 
       el.style.setProperty('--wg', toW)
       return
     }
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        { '--wd': from, '--wg': fromW },
-        {
-          '--wd': to,
-          '--wg': toW,
-          ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 38%', scrub: 0.6 },
-        },
-      )
-    })
-    return () => ctx.revert()
+    const tween = gsap.fromTo(
+      el,
+      { '--wd': from, '--wg': fromW },
+      { '--wd': to, '--wg': toW, duration: 1.1, ease: 'power3.out' },
+    )
+    return () => tween.kill()
   }, [ref, from, to, fromW, toW])
 }
 
-export function useRefreshOnFonts() {
+/* True while a media query matches. */
+export function useMedia(query) {
+  const get = () => typeof window !== 'undefined' && window.matchMedia(query).matches
+  const [match, setMatch] = useState(get)
   useEffect(() => {
-    document.fonts?.ready.then(() => ScrollTrigger.refresh())
-  }, [])
+    const mq = window.matchMedia(query)
+    const on = () => setMatch(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return match
 }
 
 export function copyText(text) {

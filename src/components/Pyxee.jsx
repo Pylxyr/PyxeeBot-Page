@@ -1,18 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { PYXEE, THEMES } from '../data'
-import { useInView, useSeenOnce } from '../lib/hooks'
+import { useInView } from '../lib/hooks'
 import { reducedMotion } from '../lib/motion'
-import Title from './Title'
-import Wave from './Wave'
+import { navigate } from '../lib/route'
 import Term from './Term'
 import '../styles/pyxee.css'
 
 const BASE = import.meta.env.BASE_URL
 const LOGO = `${BASE}assets/logo-pyxee.png`
-
-/* Text colour for each theme scheme. The background and accent are the
-   real values from the app's built-in theme list. */
-const FG = { dark: '#e9eef5', light: '#14171c' }
 
 const LYRICS = [
   'The lights come on along the river',
@@ -39,6 +34,7 @@ const I = {
   explore: <Icon fill={false}><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></Icon>,
   library: <Icon fill={false}><path d="M5 5v14M10 5v14M15 7l4 12" /></Icon>,
   search: <Icon fill={false}><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></Icon>,
+  queue: <Icon fill={false}><path d="M4 6h16M4 12h10M4 18h7M17 14v6l4-3z" /></Icon>,
   gear: <Icon fill={false}><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></Icon>,
 }
 
@@ -46,7 +42,7 @@ const TABS = [
   ['Home', I.home],
   ['Explore', I.explore],
   ['Library', I.library],
-  ['Search', I.search],
+  ['Queue', I.queue],
 ]
 const UPNEXT = [
   ['Salt Light', 'Harbour Hands'],
@@ -74,19 +70,26 @@ function AppSketch({ mode, playing, onToggle, t }) {
   return (
     <div className="app" data-mode={mode} role="group" aria-label="Sketch of the Pyxee window">
       {!compact && (
-        <div className="app-mast">
+        <div className="app-mast" aria-hidden="true">
           <img src={LOGO} alt="" width="22" height="22" />
           <ul className="app-tabs">
             {TABS.map(([n], i) => (
               <li key={n} className={i === 0 ? 'on' : undefined}>{n}</li>
             ))}
           </ul>
-          <span className="app-gear" aria-hidden="true">{I.gear}</span>
+          <span className="app-search">{I.search}<span>Search songs, artists</span></span>
+          <span className="app-gear">{I.gear}</span>
         </div>
       )}
 
       <div className="app-body">
         <div className="app-page">
+          {compact && (
+            <div className="app-top" aria-hidden="true">
+              <span className="app-search">{I.search}<span>Search songs, artists</span></span>
+              <span className="app-gear">{I.gear}</span>
+            </div>
+          )}
           <p className="np-title">Blue Hours</p>
           <p className="np-by">Nobody in Particular. Placeholder lyrics.</p>
           <div className="lyr" aria-hidden="true">
@@ -132,165 +135,156 @@ function AppSketch({ mode, playing, onToggle, t }) {
   )
 }
 
-/* ------------------------------------------------------------ the chapter */
-export default function Pyxee() {
-  const sec = useRef(null)
-  const [themeIdx, setThemeIdx] = useState(0)
-  const [mode, setMode] = useState('wide')
+/* ---------------------------------------------------------------- panels */
+function Themes({ themeIdx, setThemeIdx }) {
+  const [mode, setMode] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 700 ? 'compact' : 'wide'))
   const [playing, setPlaying] = useState(true)
   const [t, setT] = useState(4)
-  const touched = useRef(false)
-  const [sweeping, setSweeping] = useState(false)
-  const live = useInView(sec)
-  const seen = useSeenOnce(sec, 0.25)
-
-  /* The sweep: the first time you arrive, the chapter runs through every
-     built-in theme once and settles on Ink, the default. */
-  useEffect(() => {
-    if (!seen || reducedMotion()) return
-    let i = 0
-    setSweeping(true)
-    const stop = () => setSweeping(false)
-    const id = setInterval(() => {
-      if (touched.current) {
-        clearInterval(id)
-        return stop()
-      }
-      i += 1
-      if (i >= THEMES.length) {
-        setThemeIdx(0)
-        clearInterval(id)
-        return setTimeout(stop, 200)
-      }
-      setThemeIdx(i)
-    }, 190)
-    return () => {
-      clearInterval(id)
-      stop()
-    }
-  }, [seen])
+  const sketch = useRef(null)
+  const live = useInView(sketch)
+  const [name, scheme] = THEMES[themeIdx]
 
   useEffect(() => {
     if (!live || !playing || reducedMotion()) return
-    const id = setInterval(() => setT((v) => v + 0.2), 200)
+    const id = setInterval(() => setT((v) => v + 0.4), 400)
     return () => clearInterval(id)
   }, [live, playing])
 
-  const [name, scheme, bg, accent] = THEMES[themeIdx]
-  const style = { '--bg': bg, '--ink': FG[scheme], '--accent': accent }
-
   return (
-    <section id="pyxee" ref={sec} className={`chapter w-pyxee${sweeping ? ' sweeping' : ''}`} style={style} aria-labelledby="pyxee-title">
-      <Wave seed={2.6} />
-      <div className="shell">
-        <Title id="pyxee-title" maxVh={27}>Pyxee</Title>
-
-        <div className="chapter-grid">
-          <div>
-            <div className="py-head">
-              <img className={`py-logo${playing ? ' spin' : ''}`} src={LOGO} alt="" width="92" height="92" />
-              <p className="py-tag display">
-                <span>Search it.</span>
-                <span>Queue it.</span>
-                <span>Let it play.</span>
-              </p>
-            </div>
-            <p className="lead" style={{ marginTop: 28 }}>{PYXEE.lead}</p>
-            <p className="prose soft" style={{ marginTop: 14, fontSize: 'var(--t-s)' }}>
-              Version {PYXEE.version}. {PYXEE.stack}
-            </p>
-            <div className="btn-row" style={{ marginTop: 24 }}>
-              <a className="btn solid" href={PYXEE.releases} target="_blank" rel="noopener noreferrer">
-                Download for Windows<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-              <a className="btn" href="https://github.com/Pylxyr/Pyxee" target="_blank" rel="noopener noreferrer">
-                Source on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </div>
-
-            <div className="themes">
-              <h3 className="block-title">Pick a theme</h3>
-              <p className="soft" style={{ fontSize: 'var(--t-s)', margin: '6px 0 16px' }}>
-                These are Pyxee’s 22 built-in themes. This whole chapter follows your pick.
-              </p>
-              <div className="swatches" role="group" aria-label="Built-in themes">
-                {THEMES.map(([n, s, b, a], i) => (
-                  <button
-                    key={n}
-                    type="button"
-                    className="sw"
-                    style={{ '--sb': b, '--sa': a }}
-                    aria-pressed={i === themeIdx}
-                    aria-label={`${n}, ${s}`}
-                    title={n}
-                    onClick={() => {
-                      touched.current = true
-                      setSweeping(false)
-                      setThemeIdx(i)
-                    }}
-                  />
-                ))}
-              </div>
-              <p className="theme-name display" aria-live="polite">
-                {name} <span>{scheme}</span>
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <div className="modes" role="group" aria-label="Window size in the sketch">
-              {PYXEE.modes.map((m) => (
-                <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>
-                  {m.label}
-                </button>
-              ))}
-            </div>
-            <AppSketch mode={mode} playing={playing} onToggle={() => setPlaying((p) => !p)} t={t} />
-            <p className="soft sketch-note">
-              A sketch, not a screenshot. The layout follows the app: a masthead, the page and a player deck, with a queue
-              lane on very wide windows and a dock above a bottom bar on narrow ones.
-            </p>
-          </div>
+    <div className="themes-wrap">
+      <div className="themes">
+        <h3 className="block-title">Pick a theme</h3>
+        <p className="soft" style={{ fontSize: 'var(--t-s)', margin: '8px 0 18px', maxWidth: '36em' }}>
+          These are Pyxee’s 22 built-in themes. The whole page follows your pick, with a slow fade. Match system, Color from
+          album art and your own themes are in the app, under Settings, then Appearance.
+        </p>
+        <div className="swatches" role="group" aria-label="Built-in themes">
+          {THEMES.map(([n, s, b, a], i) => (
+            <button
+              key={n}
+              type="button"
+              className="sw"
+              style={{ '--sb': b, '--sa': a }}
+              aria-pressed={i === themeIdx}
+              aria-label={`${n}, ${s}`}
+              title={n}
+              onClick={() => setThemeIdx(i)}
+            />
+          ))}
         </div>
+        <p className="theme-name display" aria-live="polite">
+          {name} <span>{scheme}</span>
+        </p>
+      </div>
 
-        <div className="sub">
-          <h3 className="block-title">What it does</h3>
-          <div className="feats">
-            {PYXEE.features.map(([n, d]) => (
-              <div key={n} className="feat">
-                <h4 className="feat-title display">{n}</h4>
-                <p>{d}</p>
-              </div>
-            ))}
-          </div>
+      <div ref={sketch}>
+        <div className="modes" role="group" aria-label="Window size in the sketch">
+          {PYXEE.modes.map((m) => (
+            <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>
+              {m.label}
+            </button>
+          ))}
         </div>
+        <AppSketch mode={mode} playing={playing} onToggle={() => setPlaying((p) => !p)} t={t} />
+        <p className="soft sketch-note">
+          A sketch, not a screenshot. The layout follows the app: tabs for Home, Explore, Library and Queue, the page, and a
+          player deck, with a queue lane on very wide windows and a dock above a bottom bar on narrow ones.
+        </p>
+      </div>
+    </div>
+  )
+}
 
-        <div className="sub py-lower">
-          <div>
-            <h3 className="block-title">Install</h3>
-            <p className="prose" style={{ margin: '16px 0 12px' }}>{PYXEE.install}</p>
-            <p className="prose soft" style={{ fontSize: 'var(--t-s)', marginBottom: 22 }}>{PYXEE.smartscreen}</p>
-            <p className="soft" style={{ fontSize: 'var(--t-s)', margin: '0 0 8px' }}>If something goes wrong:</p>
+/* ------------------------------------------------------------ the station */
+export default function Pyxee({ tab, themeIdx, setThemeIdx }) {
+  if (tab === 'themes') return <Themes themeIdx={themeIdx} setThemeIdx={setThemeIdx} />
+
+  if (tab === 'install') {
+    return (
+      <div className="py-lower">
+        <div>
+          <h3 className="block-title">Windows</h3>
+          <p className="prose" style={{ margin: '14px 0 10px' }}>{PYXEE.windows}</p>
+          <p className="prose soft" style={{ fontSize: 'var(--t-s)' }}>{PYXEE.smartscreen}</p>
+          <div className="btn-row" style={{ marginTop: 20 }}>
+            <a className="btn solid" href={PYXEE.releases} target="_blank" rel="noopener noreferrer">
+              Latest release<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+
+          <h3 className="block-title" style={{ marginTop: 48 }}>Linux</h3>
+          <p className="prose" style={{ margin: '14px 0 14px' }}>{PYXEE.linux}</p>
+          <Term lines={PYXEE.linuxCmds} label="Build Pyxee on Arch Linux or CachyOS" />
+          <p className="prose soft" style={{ fontSize: 'var(--t-s)', marginTop: 16 }}>
+            {PYXEE.linuxOther}{' '}
+            <a href={PYXEE.linuxDocs} target="_blank" rel="noopener noreferrer">
+              Pyxee on Linux<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
+        <div>
+          <h3 className="block-title">If something goes wrong</h3>
+          <div style={{ marginTop: 16 }}>
             <Term lines={PYXEE.help} prompt=">" label="Troubleshooting commands" />
-            <p className="prose soft" style={{ fontSize: 'var(--t-s)', marginTop: 20 }}>{PYXEE.disclaimer}</p>
-            <p className="prose soft" style={{ fontSize: 'var(--t-s)', marginTop: 10 }}>{PYXEE.licence}</p>
           </div>
-          <div>
-            <h3 className="block-title">Not back yet</h3>
-            <p className="prose" style={{ margin: '16px 0 14px' }}>
-              Pyxee moved from Tauri and Svelte to Flutter and Rust, and not everything made the trip. These are still on
-              the list.
-            </p>
-            <ul className="pending">
-              {PYXEE.notBack.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-            <h3 className="block-title" style={{ marginTop: 40 }}>Linux</h3>
-            <p className="prose" style={{ marginTop: 14 }}>{PYXEE.linux}</p>
-          </div>
+          <h3 className="block-title" style={{ marginTop: 44 }}>Good to know</h3>
+          <ul className="pending" style={{ marginTop: 16 }}>
+            {PYXEE.limits.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+    )
+  }
+
+  return (
+    <>
+      <div className="chapter-grid">
+        <div>
+          <div className="py-head">
+            <img className="py-logo" src={LOGO} alt="" width="92" height="92" />
+            <p className="py-tag display">
+              <span>Search it.</span>
+              <span>Queue it.</span>
+              <span>Let it play.</span>
+            </p>
+          </div>
+          <p className="lead" style={{ marginTop: 28 }}>{PYXEE.lead}</p>
+          <p className="prose soft" style={{ marginTop: 14, fontSize: 'var(--t-s)' }}>
+            Version {PYXEE.version}. {PYXEE.stack}
+          </p>
+          <div className="btn-row" style={{ marginTop: 24 }}>
+            <a className="btn solid" href={PYXEE.releases} target="_blank" rel="noopener noreferrer">
+              Download for Windows<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <button type="button" className="btn" onClick={() => navigate('pyxee', 'install')}>
+              Build it on Linux
+            </button>
+          </div>
+          <p className="prose soft" style={{ marginTop: 22, fontSize: 'var(--t-s)' }}>{PYXEE.disclaimer}</p>
+        </div>
+        <dl className="facts">
+          {PYXEE.facts.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="sub">
+        <h3 className="block-title">What it does</h3>
+        <div className="feats">
+          {PYXEE.features.map(([n, d]) => (
+            <div key={n} className="feat">
+              <h4 className="feat-title display">{n}</h4>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
   )
 }

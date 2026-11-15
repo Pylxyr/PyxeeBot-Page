@@ -18,17 +18,8 @@ export const SUITE = {
 
 export const STATIONS = [
   { id: 'radio', name: 'PyxeeRadio', job: 'Viewers request songs in Twitch chat. They play into OBS.' },
-  { id: 'pyxee', name: 'Pyxee', job: 'A gapless music player for Windows.' },
+  { id: 'pyxee', name: 'Pyxee', job: 'A gapless music player for Windows and Linux.' },
   { id: 'tb', name: 'PyxeeTB', job: 'A Twitch chat bot for moderation, points and alerts.' },
-]
-
-export const MARQUEE = [
-  'Open source',
-  'Self-hosted',
-  'No Pyxee account',
-  'Runs on hardware you control',
-  'One developer',
-  'Vibe coded with AI',
 ]
 
 /* ------------------------------------------------------------------ */
@@ -92,7 +83,7 @@ export const RADIO = {
 /* ------------------------------------------------------------------ */
 
 /* name, scheme, background, accent. Values from builtinThemes in
-   ui_flutter/lib/app/theme/colors.dart. */
+   ui/src/lib/themes.ts. */
 export const THEMES = [
   ['Ink', 'dark', '#0c1017', '#c6f135'],
   ['Frost', 'light', '#f2f3f0', '#4d7c0f'],
@@ -121,40 +112,51 @@ export const THEMES = [
 export const PYXEE = {
   version: '0.5.2',
   tagline: 'Search it. Queue it. Let it play.',
-  lead: 'A gapless music player for Windows that plays music found online.',
+  lead: 'A gapless music player for Windows and Linux that plays music found online.',
   disclaimer: 'Pyxee is a hobby project and is not affiliated with YouTube or Google. It finds music with the open-source tool yt-dlp.',
-  stack: 'Rust for audio, queue and library. Flutter and Dart for the interface.',
+  stack: 'Rust for audio, the queue and the library. Tauri 2 with Svelte 5 and TypeScript for the interface.',
+  facts: [
+    ['Platforms', 'Windows 10 (22H2) and Windows 11, and Linux built from source. Windows 11 also gets the Mica backdrop.'],
+    ['Updates', 'Installed Windows copies update themselves from Settings. A portable copy downloads the new zip, and Linux copies update with git and makepkg. yt-dlp updates itself on every system.'],
+    ['Account', 'None. There is no Pyxee account and nothing to sign in to. Cookies are optional and only help when YouTube refuses requests.'],
+    ['Licence', 'MIT. It uses FFmpeg libraries under the LGPL 2.1 and bundles yt-dlp as a separate program, whose Windows build is GPL 3 or later.'],
+  ],
   features: [
-    ['Gapless playback', 'Audio is decoded inside the app with libav, resampled and joined without a gap. No ffmpeg process is started.'],
-    ['Search', 'Songs, videos, artists and playlists, with suggestions as you type. yt-dlp finds them, and a direct YouTube Music source sits beside it.'],
-    ['Home and library', 'Home brings back what you just played and what you play most. The library, in SQLite, keeps your likes, playlists and history.'],
-    ['Lyrics', 'Synced lines follow the song and the current one lights up, from LRCLIB.'],
-    ['Sleep timer', 'Playback stops by itself when you fall asleep, and the volume fades out first.'],
-    ['Tray, media keys and Discord', 'Controls in the tray, your keyboard’s media keys and the system media tile, and optional Discord presence in Settings.'],
-    ['Updates', 'Pyxee checks for a newer version, shows what is new and installs it. The same page keeps yt-dlp current, which fixes most songs that suddenly stop loading.'],
-    ['Themes', 'Twenty-two built in. Colours can come from the album art, Match system follows light and dark, and the editor checks readability. Share a theme as text, with up to thirty of your own.'],
+    ['Gapless playback', 'Audio is decoded inside the app with libav. The next song is prepared while the current one plays, and the two are joined without a gap. No ffmpeg process is started.'],
+    ['Search', 'Songs, videos, artists and playlists, with suggestions as you type. yt-dlp finds them, and Pyxee also asks YouTube Music directly for songs. Both can be switched off in Settings.'],
+    ['Home and Explore', 'Home brings back what you play most and what you just played. Explore suggests songs similar to your likes and recent plays, and lets you browse by mood and genre.'],
+    ['Library and queue', 'Likes, playlists and history are kept on your PC. The queue can be dragged into order, shuffled, repeated and saved as a playlist.'],
+    ['Now Playing', 'Up next, Lyrics and Related sit in one view. Lyrics come from LRCLIB, and when they are synced, clicking a line jumps to it.'],
+    ['Sleep timer', 'Stop after 15 to 90 minutes, at the end of the song, or after two or three songs. The volume fades out over the last fifteen seconds of a timed stop.'],
+    ['Tray, mini player and media keys', 'Controls in the tray, a small always-on-top mini player, and your keyboard’s media keys. On Windows the media tile and tray flyout come too, and on Linux media keys use MPRIS.'],
+    ['Discord and Last.fm', 'Optional Discord presence, and optional Last.fm scrobbling that stays off until you turn it on. Both need keys that official Windows builds include and that a build you make yourself may not.'],
+    ['Themes', 'Twenty-two built in, thirteen dark and nine light. Match system follows light and dark, Color from album art takes its colours from the cover, and the editor checks readability. Share a theme as text, with up to thirty of your own.'],
+    ['Small things', 'Start with Windows, a notification when the song changes (off by default), one window at a time, and F11 for full screen. Space, the arrow keys, N and P work in the app.'],
   ],
   modes: [
     { id: 'compact', label: 'Under 900 px' },
     { id: 'wide', label: '900 px and up' },
     { id: 'xl', label: '1440 px and up' },
   ],
-  notBack: [
-    'Last.fm',
-    'start with Windows',
-    'single instance',
-    'notifications',
-    'a mini player',
-    'the tray flyout',
-    'taskbar thumbnail buttons and a jump list',
-    'a log file and Diagnostics',
-    'the Downloads tab, which is a placeholder',
+  limits: [
+    'The installer is not code-signed yet, so Windows SmartScreen warns the first time.',
+    'There is no prebuilt Linux download. You build it once, and the first build takes a while.',
+    'The Library has a Downloads tab, but it is a placeholder.',
+    'Pyxee plays songs found online. Playing your own music files is not in the app yet.',
+    'Mica, taskbar progress and in-place updates are Windows only.',
   ],
-  linux: 'There is no Linux version to install yet. The Flutter app has not been built or run on Linux, and the old package was removed.',
-  install: 'Download Pyxee_x.y.z_x64-setup.exe from the latest release and run it. Prefer no installer? Each release also has a portable zip: unzip it anywhere and run Pyxee.exe, and everything it saves stays in a data folder beside it. Windows 10 (22H2) and Windows 11.',
+  windows: 'Download Pyxee_x.y.z_x64-setup.exe from the latest release and run it. Prefer no installer? Each release also has a portable zip: unzip it anywhere and run Pyxee.exe, and everything it saves stays in a data folder beside it. Windows 10 (22H2) and Windows 11.',
   smartscreen: 'SmartScreen may warn the first time because the installer is not code-signed yet. Choose More info, then Run anyway.',
+  linux: 'There is no prebuilt Linux download. Pyxee is built from source on your own machine, which tunes it for your CPU. On Arch Linux and CachyOS this builds and installs a package:',
+  linuxCmds: [
+    'sudo pacman -S --needed base-devel git',
+    'git clone https://github.com/Pylxyr/Pyxee.git ~/Pyxee',
+    'cd ~/Pyxee/packaging/arch',
+    'makepkg -sic',
+  ],
+  linuxOther: 'Debian, Ubuntu, Fedora and other distributions build from source with Rust and Node.js. The Linux guide covers both routes step by step. The first build can take about half an hour.',
   help: [
-    '# If songs will not load, try Settings, Updates first.',
+    '# If songs will not load, open Settings, then Updates, first.',
     '# If a JavaScript runtime warning bothers you, install Deno:',
     'winget install DenoLand.Deno',
     '# To see debug output, start Pyxee from PowerShell:',
@@ -164,6 +166,7 @@ export const PYXEE = {
   licence: 'MIT. It uses FFmpeg libraries under the LGPL 2.1 and bundles yt-dlp as a separate program, whose Windows build is GPL 3 or later.',
   releases: 'https://github.com/Pylxyr/Pyxee/releases/latest',
   docs: 'https://github.com/Pylxyr/Pyxee/blob/main/docs/development.md',
+  linuxDocs: 'https://github.com/Pylxyr/Pyxee/blob/main/docs/linux.md',
 }
 
 /* ------------------------------------------------------------------ */
@@ -273,13 +276,13 @@ export const RELATIONS = [
   {
     a: 'PyxeeRadio',
     b: 'Pyxee',
-    text: 'Related by name, different jobs. PyxeeRadio feeds a Twitch stream through OBS. Pyxee is a player for your own listening, with a library, playlists and themes. Both use yt-dlp to find audio and both play gaplessly. Pyxee is not a bot.',
+    text: 'Related by name, different jobs. PyxeeRadio feeds a Twitch stream through OBS. Pyxee is a player for your own listening, with a library, playlists and themes. Both use yt-dlp to find audio and both play gaplessly, and both are built with Tauri and Svelte. Pyxee is not a bot.',
     weight: 'medium',
   },
   {
     a: 'PyxeeTB',
     b: 'Pyxee',
-    text: 'They share a name and an author, not code or features. PyxeeTB runs on a Linux server for a Twitch channel. Pyxee runs on a Windows PC.',
+    text: 'They share a name and an author, not code or features. PyxeeTB runs on a Linux server for a Twitch channel. Pyxee runs on a Windows or Linux desktop.',
     weight: 'thin',
   },
 ]

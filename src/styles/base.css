@@ -1,19 +1,22 @@
 /* =====================================================================
    Pyxee Suite
 
-   Idea     A radio dial. The page is three stations you tune between.
-            Each project is a full colour world of its own, and the seams
-            between worlds are live waveforms that swell as you scroll.
+   Idea     A radio dial. The page is four stations and you tune between
+            them. One station is open at a time, each with a few tabs, and
+            the colour of the whole page is the station's world.
    Colour   The neutral world is two colours that swap roles with the
             theme: ultramarine and pale periwinkle. PyxeeRadio is
             vermilion, PyxeeTB is lavender, and Pyxee wears whichever of
             its own 22 themes you pick.
    Type     Anybody for display. Its width axis is the main effect: letters
-            stretch toward the pointer and titles widen as you scroll.
+            stretch toward the pointer and titles widen when you arrive.
             Literata for reading. Spline Sans Mono for commands only.
-   Motion   Three moments: the wordmark and contour field on load, titles
-            that widen with scroll, and waves between chapters. Everything
-            else answers something you did.
+   Motion   Slow and one thing at a time: the wordmark and contour field
+            on the overview, a station title that widens on arrival, and a
+            slow fade between colour worlds. Nothing flashes, nothing moves
+            on its own after load, and colour changes are rate limited in
+            code (src/lib/world.js). Everything else answers something you
+            did.
    ===================================================================== */
 
 @property --bg {
@@ -46,7 +49,8 @@
   --font-mono: 'Spline Sans Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --gutter: clamp(16px, 4vw, 48px);
-  --wave-h: clamp(56px, 9vw, 132px);
+  --chrome-h: 56px;
+  --bar-h: 0px;
   --measure: 62ch;
 
   /* type scale, ratio 1.25 from 1.125rem */
@@ -68,27 +72,32 @@
 
 /* Derived tones are declared where --ink and --bg are, so each world
    computes its own. */
-:root,
-.chapter {
+:root {
   --soft: color-mix(in srgb, var(--ink) 84%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 28%, var(--bg));
   --wash: color-mix(in srgb, var(--ink) 9%, var(--bg));
 }
 
-/* ---------------------------------------------------------------- worlds */
-.w-radio {
+/* ---------------------------------------------------------------- worlds
+   The world is set on <html> by src/lib/world.js, so the page and the area
+   behind it change together. The fade is slow on purpose. */
+html {
+  transition: --bg 0.9s ease, --ink 0.9s ease, --accent 0.9s ease;
+}
+
+html[data-world='radio'] {
   --bg: #ff4f1f;
   --ink: #1c0602;
   --accent: #e8ebff;
 }
 
-.w-tb {
+html[data-world='tb'] {
   --bg: #cbbaff;
   --ink: #1a0a4d;
   --accent: #4a1fe0;
 }
 
-.w-pyxee {
+html[data-world='pyxee'] {
   --bg: #0c1017;
   --ink: #e9eef5;
   --accent: #c6f135;
@@ -103,15 +112,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
 }
 
 body {
@@ -379,34 +379,7 @@ pre {
   color: var(--ink);
 }
 
-/* ---------------------------------------------------------------- chapter */
-.chapter {
-  position: relative;
-  background: var(--bg);
-  color: var(--ink);
-  padding-block: calc(var(--wave-h) + clamp(24px, 4vw, 56px)) clamp(80px, 12vw, 180px);
-  transition: --bg 0.9s ease, --ink 0.9s ease, --accent 0.9s ease;
-  scroll-margin-top: 0;
-}
-
-.wave {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  top: calc(-1 * var(--wave-h) + 1px);
-  height: var(--wave-h);
-  fill: var(--bg);
-  pointer-events: none;
-}
-
-.chapter-title {
-  font-variation-settings: 'wdth' var(--wd, 140), 'wght' var(--wg, 850);
-  white-space: nowrap;
-  line-height: 0.88;
-  letter-spacing: -0.015em;
-  margin-bottom: clamp(32px, 5vw, 64px);
-}
-
+/* ------------------------------------------------------------------ panel */
 .chapter-grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -415,7 +388,7 @@ pre {
 }
 
 .sub {
-  margin-top: clamp(72px, 10vw, 140px);
+  margin-top: clamp(48px, 7vw, 96px);
 }
 
 .sub > .block-title {
@@ -430,16 +403,7 @@ pre {
 
 /* ------------------------------------------------------------------- foot */
 .foot {
-  position: relative;
-  padding-block: 0 140px;
-}
-
-.foot-mark {
-  white-space: nowrap;
-  font-variation-settings: 'wdth' 150, 'wght' 900;
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-  margin-bottom: clamp(32px, 5vw, 56px);
+  padding-block: clamp(48px, 8vw, 96px) calc(40px + var(--bar-h));
 }
 
 .foot-row {
@@ -449,6 +413,8 @@ pre {
   align-items: baseline;
   justify-content: space-between;
   font-size: var(--t-s);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
 .foot-row p {
@@ -456,8 +422,11 @@ pre {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
   }
 }
