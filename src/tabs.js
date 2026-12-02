@@ -27,6 +27,7 @@ export const MAP = {
     short: 'Pyxee',
     tabs: [
       { id: 'overview', label: 'Overview', hint: 'What the player does' },
+      { id: 'playback', label: 'Playback', hint: 'Gapless playback and crossfade' },
       { id: 'themes', label: 'Themes', hint: 'Pick a theme and resize the window' },
       { id: 'install', label: 'Install', hint: 'Windows, Linux and troubleshooting' },
     ],

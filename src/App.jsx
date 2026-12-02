@@ -52,6 +52,8 @@ export default function App() {
     lastToggle.current = now
     setTheme((t) => {
       const next = t === 'dark' ? 'light' : 'dark'
+      /* On the Pyxee page the theme is Pyxee's own: Ink for dark, Frost for light. */
+      if (document.documentElement.dataset.world === 'pyxee') setThemeIdx(next === 'dark' ? 0 : 1)
       document.documentElement.setAttribute('data-theme', next)
       try {
         localStorage.setItem('pyxeebot-theme', next)
@@ -125,11 +127,7 @@ export default function App() {
             <Radio tab={tab} />
           </Station>
         )}
-        {station === 'pyxee' && (
-          <Station station="pyxee" tab={tab}>
-            <Pyxee tab={tab} themeIdx={themeIdx} setThemeIdx={setThemeIdx} />
-          </Station>
-        )}
+        {station === 'pyxee' && <Pyxee tab={tab} themeIdx={themeIdx} setThemeIdx={setThemeIdx} />}
         {station === 'tb' && (
           <Station station="tb" tab={tab}>
             <TB tab={tab} />
