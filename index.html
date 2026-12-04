@@ -2,54 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('pyxeebot-theme');
-          var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
-      })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <title>Pyxee Suite: PyxeeRadio, Pyxee and PyxeeTB</title>
-    <meta
-      name="description"
-      content="Three open-source projects. PyxeeRadio plays Twitch song requests into OBS, Pyxee is a gapless music player for Windows, and PyxeeTB is a Twitch chat bot for moderation, points and alerts. Self-hosted."
-    />
-    <meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Pyxee Suite: PyxeeRadio, Pyxee and PyxeeTB" />
-    <meta
-      property="og:description"
-      content="Song requests for OBS, a gapless Windows music player and a Twitch chat bot. Self-hosted and open source."
-    />
-    <meta property="og:image" content="https://pylxyr.github.io/PyxeeBot-Page/assets/logo.png" />
-    <meta property="og:url" content="https://pylxyr.github.io/PyxeeBot-Page/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Pyxee Suite: PyxeeRadio, Pyxee and PyxeeTB" />
-    <meta name="twitter:description" content="Self-hosted tools for Twitch streams and desktop music." />
-    <meta name="twitter:image" content="https://pylxyr.github.io/PyxeeBot-Page/assets/logo.png" />
-
-    <link rel="icon" href="./favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <link rel="manifest" href="./site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Open source projects by Pylxyr, written with AI assistance." />
+    <meta name="theme-color" content="#ecebe5" />
+    <title>Pylxyr. Open source projects</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%2314130f'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ecebe5'/%3E%3C/svg%3E" />
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <p style="padding: 24px; font-family: sans-serif">
-        Pyxee Suite: PyxeeRadio, Pyxee and PyxeeTB. Three open-source projects by Pylxyr, at
-        <a href="https://github.com/Pylxyr">github.com/Pylxyr</a>. This page needs JavaScript.
-      </p>
-    </noscript>
+    <noscript>This page lists the open source projects of Pylxyr. It needs JavaScript. The projects are at https://github.com/Pylxyr</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
