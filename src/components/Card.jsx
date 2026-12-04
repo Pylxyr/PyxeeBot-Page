@@ -14,13 +14,18 @@ export default function Card({ p, i, n }) {
     return () => io.disconnect()
   }, [])
 
+  const spot = (e) => {
+    const r = ref.current.getBoundingClientRect()
+    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
   const weeks = p.weeks?.length ? p.weeks : null
   const top = weeks ? Math.max(1, ...weeks) : 1
   const total = weeks ? weeks.reduce((a, b) => a + b, 0) : 0
   const meta = [p.language, p.release?.tag, p.license, p.archived ? 'Archived' : null, p.pushed ? `Updated ${ago(p.pushed)}` : null].filter(Boolean)
 
   return (
-    <article id={p.name} className="card" ref={ref} style={{ '--hue': p.hue, '--i': Math.min(i, 6), '--len': Math.max(5, p.name.length) }} aria-labelledby={`h-${p.name}`}>
+    <article id={p.name} className="card" ref={ref} style={{ '--hue': p.hue, '--i': Math.min(i, 6), '--len': Math.max(5, p.name.length) }} aria-labelledby={`h-${p.name}`} onPointerMove={spot}>
       <div className="c-main">
         <p className="c-no">{pad(i + 1)}<span> / {pad(n)}</span></p>
         <h2 className="c-name" id={`h-${p.name}`}><span>{p.name}</span></h2>
@@ -47,6 +52,13 @@ export default function Card({ p, i, n }) {
               <li key={k} style={{ '--k': k }}><time>{ago(c.date)}</time><span>{c.msg}</span></li>
             ))}
           </ol>
+        )}
+        {!weeks && !p.commits?.length && (
+          <a className="open" href={p.url} target="_blank" rel="noopener noreferrer">
+            <small>Pylxyr / {p.name}</small>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="square"><path d="M5 19L19 5M8 5h11v11" /></svg>
+            <span>Open on GitHub<span className="vh"> (opens in a new tab)</span></span>
+          </a>
         )}
         {p.topics?.length > 0 && <ul className="tags">{p.topics.slice(0, 6).map((t) => <li key={t}>{t}</li>)}</ul>}
       </div>
