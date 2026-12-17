@@ -1,10 +1,13 @@
 /* Reads the public repositories of the account from the GitHub API and writes
-   src/data/snapshot.json. Runs before every build. With GITHUB_TOKEN set (a
-   Codespace and Actions both have one) the rate limit is not a problem. If the
-   API cannot be reached the existing snapshot is kept and the build goes on. */
+   src/data/snapshot.json: the single data source of the site. The browser never
+   calls the API. Runs before every build. With GITHUB_TOKEN set (Actions and a
+   Codespace both have one) the rate limit is not a problem. If the API cannot be
+   reached, or answers with nothing, the existing snapshot is kept and the build goes on. */
 import { writeFile } from 'node:fs/promises'
 
 const USER = 'Pylxyr'
+const COMMITS = 30
+const NOTES_MAX = 6000
 const OUT = new URL('../src/data/snapshot.json', import.meta.url)
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
 const headers = {
@@ -21,6 +24,7 @@ async function get(path, soft = false) {
   return r.json()
 }
 
+/* Commits per week for the last 52 weeks (oldest first, weeks start on Sunday). */
 async function weeks(name) {
   for (let i = 0; i < 3; i++) {
     const d = await get(`/repos/${USER}/${name}/stats/participation`, true)
@@ -30,13 +34,31 @@ async function weeks(name) {
   return null
 }
 
+/* The latest release. "latest" ignores pre-releases, so fall back to the newest one of any kind. */
+async function latestRelease(name) {
+  let rel = await get(`/repos/${USER}/${name}/releases/latest`, true)
+  if (!rel || rel === 'pending') {
+    const list = await get(`/repos/${USER}/${name}/releases?per_page=1`, true)
+    rel = Array.isArray(list) ? list[0] : null
+  }
+  if (!rel) return null
+  return {
+    tag: rel.tag_name,
+    name: rel.name || null,
+    url: rel.html_url,
+    published: rel.published_at || rel.created_at || null,
+    prerelease: Boolean(rel.prerelease),
+    body: rel.body ? rel.body.replace(/\r\n/g, '\n').slice(0, NOTES_MAX) : null,
+  }
+}
+
 try {
   const list = await get(`/users/${USER}/repos?per_page=100&type=owner&sort=pushed`)
   const repos = []
   for (const r of list.filter((x) => !x.fork)) {
-    const [commits, rel, w] = await Promise.all([
-      get(`/repos/${USER}/${r.name}/commits?per_page=5`, true),
-      get(`/repos/${USER}/${r.name}/releases/latest`, true),
+    const [commits, release, w] = await Promise.all([
+      get(`/repos/${USER}/${r.name}/commits?per_page=${COMMITS}`, true),
+      latestRelease(r.name),
       weeks(r.name),
     ])
     const spdx = r.license?.spdx_id
@@ -51,11 +73,17 @@ try {
       stars: r.stargazers_count,
       archived: r.archived,
       license: spdx && spdx !== 'NOASSERTION' ? spdx : null,
-      release: rel && rel !== 'pending' ? { tag: rel.tag_name, url: rel.html_url } : null,
-      commits: (Array.isArray(commits) ? commits : []).map((c) => ({ msg: c.commit.message.split('\n')[0], date: c.commit.author?.date })),
+      release,
+      commits: (Array.isArray(commits) ? commits : []).map((c) => ({
+        sha: c.sha.slice(0, 7),
+        msg: c.commit.message.split('\n')[0],
+        date: c.commit.author?.date ?? c.commit.committer?.date ?? null,
+        url: c.html_url,
+      })),
       weeks: w,
     })
   }
+  if (!repos.length) throw new Error('the API listed no public repositories')
   await writeFile(OUT, JSON.stringify({ generated: new Date().toISOString(), repos }, null, 1) + '\n')
   console.log(`snapshot: ${repos.length} repositories`)
 } catch (e) {

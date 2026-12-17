@@ -1,1 +1,927 @@
-{ "generated": null, "repos": [] }
+{
+ "generated": "2026-12-17T08:00:46.354Z",
+ "seed": "Built from local clones of the repositories. The next scripts/snapshot.mjs run replaces it with the full GitHub data.",
+ "repos": [
+  {
+   "name": "Pyxee",
+   "description": null,
+   "language": "Rust",
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/Pyxee",
+   "pushed": "2026-12-16T14:07:55+00:00",
+   "stars": null,
+   "archived": false,
+   "license": "GPL-3.0",
+   "release": {
+    "tag": "v0.9.8",
+    "name": null,
+    "url": "https://github.com/Pylxyr/Pyxee/releases/tag/v0.9.8",
+    "published": "2026-12-16T14:07:55+00:00",
+    "prerelease": false,
+    "body": null
+   },
+   "commits": [
+    {
+     "sha": "4c9f9b0",
+     "msg": "Release 0.9.8",
+     "date": "2026-12-16T14:07:55+00:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/4c9f9b0"
+    },
+    {
+     "sha": "d798283",
+     "msg": "Swap a refused stream address mid-song without a break",
+     "date": "2026-12-16T21:56:16+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/d798283"
+    },
+    {
+     "sha": "4509830",
+     "msg": "README: screenshots of the rebuilt Android Home and Search, desktop retaken",
+     "date": "2026-12-16T21:48:29+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/4509830"
+    },
+    {
+     "sha": "4b3eed1",
+     "msg": "Renew the YouTube visitor id when a fresh stream address is refused",
+     "date": "2026-12-16T21:42:31+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/4b3eed1"
+    },
+    {
+     "sha": "ad21a7a",
+     "msg": "Rebuild Android Home around the song you played last",
+     "date": "2026-12-16T21:32:23+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/ad21a7a"
+    },
+    {
+     "sha": "261e50f",
+     "msg": "Show only YouTube Music's own lists before there is any listening",
+     "date": "2026-12-16T21:16:02+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/261e50f"
+    },
+    {
+     "sha": "4bf365e",
+     "msg": "Make the Android dock a sheet along the bottom edge",
+     "date": "2026-12-16T21:10:33+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/4bf365e"
+    },
+    {
+     "sha": "c6631ff",
+     "msg": "Fill Home and Search before there is any listening",
+     "date": "2026-12-16T21:10:33+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/c6631ff"
+    },
+    {
+     "sha": "16fd008",
+     "msg": "Give the Android screens a calmer type scale",
+     "date": "2026-12-16T21:10:33+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/16fd008"
+    },
+    {
+     "sha": "efc05c7",
+     "msg": "Bring the privacy notes up to date",
+     "date": "2026-12-16T20:59:48+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/efc05c7"
+    },
+    {
+     "sha": "6ffdf80",
+     "msg": "Write the count of repeated log lines when the log is flushed",
+     "date": "2026-12-16T20:34:32+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/6ffdf80"
+    },
+    {
+     "sha": "ea12ef3",
+     "msg": "Let only the benchmark build be profiled",
+     "date": "2026-12-16T20:31:40+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/ea12ef3"
+    },
+    {
+     "sha": "21000eb",
+     "msg": "Say where the playback helper is taken from",
+     "date": "2026-12-16T20:29:55+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/21000eb"
+    },
+    {
+     "sha": "73c2d5e",
+     "msg": "Keep two focus rings visible in high-contrast mode",
+     "date": "2026-12-16T20:29:54+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/73c2d5e"
+    },
+    {
+     "sha": "b689713",
+     "msg": "Keep cleared history off disk and out of backups",
+     "date": "2026-12-16T20:28:15+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/b689713"
+    },
+    {
+     "sha": "a92e1cb",
+     "msg": "Run only the pinned playback helper, and never block on it",
+     "date": "2026-12-16T20:22:26+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/a92e1cb"
+    },
+    {
+     "sha": "1c2afa5",
+     "msg": "Retry a failed Android init on the next call",
+     "date": "2026-12-16T20:16:48+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/1c2afa5"
+    },
+    {
+     "sha": "5ac3750",
+     "msg": "Keep the Android event thread alive after a bad event",
+     "date": "2026-12-16T20:16:48+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/5ac3750"
+    },
+    {
+     "sha": "bf572a4",
+     "msg": "Keep a busy or stopped JS worker from resting clients",
+     "date": "2026-12-16T20:11:42+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/bf572a4"
+    },
+    {
+     "sha": "d15c012",
+     "msg": "Resolve a due next song in the foreground and report a 403 as refused",
+     "date": "2026-12-16T20:11:41+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/d15c012"
+    },
+    {
+     "sha": "92dfbc3",
+     "msg": "Hold back only media downloads, briefly, after a media 429",
+     "date": "2026-12-16T20:03:34+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/92dfbc3"
+    },
+    {
+     "sha": "5818e59",
+     "msg": "Try every option before giving up on a song",
+     "date": "2026-12-16T19:58:01+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/5818e59"
+    },
+    {
+     "sha": "c47dc16",
+     "msg": "Release 0.9.8-rc1",
+     "date": "2026-12-15T13:16:15+00:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/c47dc16"
+    },
+    {
+     "sha": "67362fb",
+     "msg": "Delete AGENTS.md",
+     "date": "2026-12-15T21:00:40+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/67362fb"
+    },
+    {
+     "sha": "8f99711",
+     "msg": "Honor dated media cooldowns, expose diagnostics without logging and draft release notes",
+     "date": "2026-12-15T20:45:15+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/8f99711"
+    },
+    {
+     "sha": "9553618",
+     "msg": "Offer a verified optional playback helper with session consent and expiring proofs",
+     "date": "2026-12-15T20:40:21+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/9553618"
+    },
+    {
+     "sha": "895ad8e",
+     "msg": "Run pinned player transforms in a limited worker and recheck upstream clients weekly",
+     "date": "2026-12-15T20:35:13+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/895ad8e"
+    },
+    {
+     "sha": "065a39c",
+     "msg": "Share stream resolutions and volume data, pace ranges and report cooldowns",
+     "date": "2026-12-15T20:28:10+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/065a39c"
+    },
+    {
+     "sha": "398c554",
+     "msg": "Restore the three omitted blank lines to match Appendix A exactly",
+     "date": "2026-12-15T20:17:40+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/398c554"
+    },
+    {
+     "sha": "5a9e5a3",
+     "msg": "Count player requests and pause offline downloads on a rate limit",
+     "date": "2026-12-15T20:16:55+08:00",
+     "url": "https://github.com/Pylxyr/Pyxee/commit/5a9e5a3"
+    }
+   ],
+   "weeks": null
+  },
+  {
+   "name": "PyxeeBot",
+   "description": null,
+   "language": "Python",
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/PyxeeBot",
+   "pushed": "2026-12-17T05:53:56+00:00",
+   "stars": null,
+   "archived": false,
+   "license": "MIT",
+   "release": null,
+   "commits": [
+    {
+     "sha": "a2afd09",
+     "msg": "Slim the README to a user-facing overview and move details into docs/",
+     "date": "2026-12-17T05:53:56+00:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/a2afd09"
+    },
+    {
+     "sha": "6a34263",
+     "msg": "Add PyxeeBot logo (SVG + PNG + Discord icon) and use it in the README",
+     "date": "2026-12-17T05:51:41+00:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/6a34263"
+    },
+    {
+     "sha": "7eb5fed",
+     "msg": "README: document !mentions, !linkpreviews and !sync; fix !forgetme row and cache TTL note",
+     "date": "2026-12-17T05:46:54+00:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/7eb5fed"
+    },
+    {
+     "sha": "1c0c31a",
+     "msg": "Bump yt-dlp/davey/zstandard; refresh stale stream URLs on retry instead of reusing the cache",
+     "date": "2026-12-17T05:42:04+00:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/1c0c31a"
+    },
+    {
+     "sha": "d09ed5f",
+     "msg": "Update CI workflow with scheduling and dependency changes",
+     "date": "2026-12-04T06:41:35+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/d09ed5f"
+    },
+    {
+     "sha": "c674a60",
+     "msg": "Add files via upload",
+     "date": "2026-12-04T06:40:53+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/c674a60"
+    },
+    {
+     "sha": "f18fb22",
+     "msg": "Add Dependabot configuration for Python and GitHub Actions",
+     "date": "2026-11-11T17:26:51+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/f18fb22"
+    },
+    {
+     "sha": "a2d062a",
+     "msg": "Update GitHub Actions workflow for Python versions",
+     "date": "2026-11-11T17:26:22+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/a2d062a"
+    },
+    {
+     "sha": "7dcaac7",
+     "msg": "Upgrade dependencies, fix player-loop races, enable slash sync, tighten intents",
+     "date": "2026-11-11T17:25:50+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/7dcaac7"
+    },
+    {
+     "sha": "2ae0754",
+     "msg": "feat: Only mods can use !leave when !stay is on",
+     "date": "2026-10-24T20:41:45+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/2ae0754"
+    },
+    {
+     "sha": "a696182",
+     "msg": "Add Close button to help menu and stop panels getting stuck",
+     "date": "2026-10-06T14:47:43+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/a696182"
+    },
+    {
+     "sha": "b66be3c",
+     "msg": "Revise README for clarity and content organization",
+     "date": "2026-10-06T14:34:06+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/b66be3c"
+    },
+    {
+     "sha": "fc506fa",
+     "msg": "Delete deploy/setup_termux.sh",
+     "date": "2026-10-06T14:33:44+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/fc506fa"
+    },
+    {
+     "sha": "e5da22e",
+     "msg": "Fix restore deadlock, extraction slot leaks, and harden URLs, deploy and DB",
+     "date": "2026-10-06T13:33:54+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/e5da22e"
+    },
+    {
+     "sha": "f3cc2f0",
+     "msg": "Enhance CI workflow with tests and concurrency adjustments",
+     "date": "2026-10-06T13:33:15+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/f3cc2f0"
+    },
+    {
+     "sha": "33de9cc",
+     "msg": "Update .gitignore to include cookies.txt pattern",
+     "date": "2026-10-06T13:32:45+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/33de9cc"
+    },
+    {
+     "sha": "bb0f187",
+     "msg": "Fixes",
+     "date": "2026-09-22T16:58:00+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/bb0f187"
+    },
+    {
+     "sha": "ec2357b",
+     "msg": "Revise .env.example for PyxeeBot configuration",
+     "date": "2026-09-18T10:21:39+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/ec2357b"
+    },
+    {
+     "sha": "1ccd4b5",
+     "msg": "Update environment template for Twitch Radio service",
+     "date": "2026-09-18T10:21:04+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/1ccd4b5"
+    },
+    {
+     "sha": "80eaac0",
+     "msg": "Fix mypy errors",
+     "date": "2026-09-11T10:47:39+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/80eaac0"
+    },
+    {
+     "sha": "a0e3c93",
+     "msg": "Fix guild-isolation bug, add !seek/!volume, wire up CI type-checking",
+     "date": "2026-09-11T09:40:22+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/a0e3c93"
+    },
+    {
+     "sha": "207748d",
+     "msg": "Enhance CI with mypy type checking and format checks",
+     "date": "2026-09-11T09:39:28+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/207748d"
+    },
+    {
+     "sha": "f528b25",
+     "msg": "Update .env.example with optional bot owner config",
+     "date": "2026-09-11T09:39:00+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/f528b25"
+    },
+    {
+     "sha": "b835bd6",
+     "msg": "Delete twitch_radio directory",
+     "date": "2026-09-10T12:36:24+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/b835bd6"
+    },
+    {
+     "sha": "281e777",
+     "msg": "Revert",
+     "date": "2026-09-10T12:36:11+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/281e777"
+    },
+    {
+     "sha": "e9ca247",
+     "msg": "Revert",
+     "date": "2026-09-10T12:35:15+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/e9ca247"
+    },
+    {
+     "sha": "f839098",
+     "msg": "Delete deploy/twitch-radio.service",
+     "date": "2026-09-10T12:34:08+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/f839098"
+    },
+    {
+     "sha": "4ae50c2",
+     "msg": "Delete deploy/twitch-radio-logrotate",
+     "date": "2026-09-10T12:34:00+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/4ae50c2"
+    },
+    {
+     "sha": "630a87a",
+     "msg": "Revert",
+     "date": "2026-09-10T12:33:24+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/630a87a"
+    },
+    {
+     "sha": "faba018",
+     "msg": "Revert",
+     "date": "2026-09-10T12:32:41+08:00",
+     "url": "https://github.com/Pylxyr/PyxeeBot/commit/faba018"
+    }
+   ],
+   "weeks": null
+  },
+  {
+   "name": "Wishtory",
+   "description": null,
+   "language": "Rust",
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/Wishtory",
+   "pushed": "2026-12-17T02:34:57+00:00",
+   "stars": null,
+   "archived": false,
+   "license": "MIT",
+   "release": {
+    "tag": "v0.7.2",
+    "name": null,
+    "url": "https://github.com/Pylxyr/Wishtory/releases/tag/v0.7.2",
+    "published": "2026-12-05T02:04:12+00:00",
+    "prerelease": false,
+    "body": null
+   },
+   "commits": [
+    {
+     "sha": "d5fde59",
+     "msg": "chore: update game catalog and banner list",
+     "date": "2026-12-17T02:34:57+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/d5fde59"
+    },
+    {
+     "sha": "54b88f7",
+     "msg": "ci: open a new catalog PR when the previous one is closed or merged",
+     "date": "2026-12-17T01:58:31+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/54b88f7"
+    },
+    {
+     "sha": "b66b1df",
+     "msg": "Fix the History pity bar for weapon pools, cap token lifetimes",
+     "date": "2026-12-12T11:31:00+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/b66b1df"
+    },
+    {
+     "sha": "fc6249b",
+     "msg": "Add Zenless Zone Zero 3.4 Phase 2 banners",
+     "date": "2026-12-12T02:21:41+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/fc6249b"
+    },
+    {
+     "sha": "6e98070",
+     "msg": "Release 0.7.2",
+     "date": "2026-12-05T02:04:12+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/6e98070"
+    },
+    {
+     "sha": "48b1243",
+     "msg": "Zenless pictures for every agent and W-Engine; correct two Paimon weapon names",
+     "date": "2026-12-05T09:59:32+08:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/48b1243"
+    },
+    {
+     "sha": "2ebab95",
+     "msg": "Release 0.7.1",
+     "date": "2026-12-04T05:09:57+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/2ebab95"
+    },
+    {
+     "sha": "7805655",
+     "msg": "Show the catalog's publish date instead of its release counter",
+     "date": "2026-12-04T04:59:09+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/7805655"
+    },
+    {
+     "sha": "c4afa3a",
+     "msg": "Add Zenless Zone Zero 3.4 Phase I banners",
+     "date": "2026-12-04T04:59:09+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/c4afa3a"
+    },
+    {
+     "sha": "06e60a0",
+     "msg": "Update last updated date in privacy policy",
+     "date": "2026-12-04T12:48:37+08:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/06e60a0"
+    },
+    {
+     "sha": "f1f562d",
+     "msg": "Release notes: send the AI key only over https",
+     "date": "2026-12-04T04:42:51+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/f1f562d"
+    },
+    {
+     "sha": "bed0cf7",
+     "msg": "Privacy policy: nicknames are no longer in the web view's preferences file",
+     "date": "2026-12-04T04:42:00+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/bed0cf7"
+    },
+    {
+     "sha": "f20e1d5",
+     "msg": "Banner list: a clock time must be a day the calendar has",
+     "date": "2026-12-03T02:37:36+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/f20e1d5"
+    },
+    {
+     "sha": "366199c",
+     "msg": "Arch PKGBUILD: build the 0.7.0 release with its checksum",
+     "date": "2026-12-02T20:33:52+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/366199c"
+    },
+    {
+     "sha": "e883780",
+     "msg": "Nicknames: refuse the other characters that draw nothing",
+     "date": "2026-12-02T08:04:13+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/e883780"
+    },
+    {
+     "sha": "f7b015b",
+     "msg": "Release scripts: a trailing newline is not a version; code owners also cover src-tauri",
+     "date": "2026-12-02T08:03:12+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/f7b015b"
+    },
+    {
+     "sha": "4396219",
+     "msg": "Capabilities: grant the window only the dialog open and save it uses",
+     "date": "2026-12-02T08:01:53+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/4396219"
+    },
+    {
+     "sha": "b418255",
+     "msg": "Banner tracker: draft and report Genshin weapon events too",
+     "date": "2026-12-01T20:44:18+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/b418255"
+    },
+    {
+     "sha": "5fcd71f",
+     "msg": "Window polish: live card subtitle, Zenless rows, radio accent, tab panels, unused CSS",
+     "date": "2026-12-01T20:42:19+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/5fcd71f"
+    },
+    {
+     "sha": "81121bc",
+     "msg": "Hardening: cap the browser-cache read, name the export format with an enum, no unwrap in export",
+     "date": "2026-12-01T11:02:03+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/81121bc"
+    },
+    {
+     "sha": "849c442",
+     "msg": "Catalog review: share the 5,000-pull listing cap between accounts",
+     "date": "2026-12-01T10:56:20+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/849c442"
+    },
+    {
+     "sha": "060053c",
+     "msg": "OAuth listener: serve connections side by side, back off after accept errors",
+     "date": "2026-12-01T10:54:49+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/060053c"
+    },
+    {
+     "sha": "c4ae10d",
+     "msg": "Window: the status bar shows the one catalog version, like Settings",
+     "date": "2026-12-01T05:37:52+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/c4ae10d"
+    },
+    {
+     "sha": "440244a",
+     "msg": "Materials list: write it to src/data/, run it daily again, let automerge carry it",
+     "date": "2026-12-01T05:31:58+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/440244a"
+    },
+    {
+     "sha": "30583c1",
+     "msg": "Catalog workflow: run daily, skip an identical candidate, stop staging the orphaned materials file",
+     "date": "2026-11-30T22:28:26+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/30583c1"
+    },
+    {
+     "sha": "8f72055",
+     "msg": "Banner tracking: draft Zenless rows with inferred dates, give Star Rail context",
+     "date": "2026-11-30T22:28:26+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/8f72055"
+    },
+    {
+     "sha": "4e05d5f",
+     "msg": "Window: write nicknames to the database, move the old browser-side ones, and forget per-account data",
+     "date": "2026-11-29T06:56:14+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/4e05d5f"
+    },
+    {
+     "sha": "d866210",
+     "msg": "Core: store account nicknames in the database, validated, and carry them in cloud backups",
+     "date": "2026-11-29T06:56:14+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/d866210"
+    },
+    {
+     "sha": "8d57a7a",
+     "msg": "Release 0.7.0",
+     "date": "2026-11-28T16:21:29+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/8d57a7a"
+    },
+    {
+     "sha": "4ed6fcf",
+     "msg": "Settings: the catalog's last check is Unix seconds, not milliseconds",
+     "date": "2026-11-28T16:00:10+00:00",
+     "url": "https://github.com/Pylxyr/Wishtory/commit/4ed6fcf"
+    }
+   ],
+   "weeks": null
+  },
+  {
+   "name": "Tally",
+   "description": null,
+   "language": "Dart",
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/Tally",
+   "pushed": "2026-11-18T09:11:23+08:00",
+   "stars": null,
+   "archived": false,
+   "license": null,
+   "release": {
+    "tag": "1.1.1",
+    "name": null,
+    "url": "https://github.com/Pylxyr/Tally/releases/tag/1.1.1",
+    "published": "2026-11-18T09:11:23+08:00",
+    "prerelease": false,
+    "body": null
+   },
+   "commits": [
+    {
+     "sha": "62416f5",
+     "msg": "Add backup, restore and CSV import",
+     "date": "2026-11-18T09:11:23+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/62416f5"
+    },
+    {
+     "sha": "1a2d1e7",
+     "msg": "Add About page, compact budget prompt, motion polish, keyboard-safe sheets",
+     "date": "2026-11-18T08:50:44+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/1a2d1e7"
+    },
+    {
+     "sha": "3e3e7d9",
+     "msg": "Improve error handling for signing secrets in release.yml",
+     "date": "2026-11-18T08:49:57+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/3e3e7d9"
+    },
+    {
+     "sha": "55e7a4e",
+     "msg": "Update APK download instructions for arm64-v8a",
+     "date": "2026-11-13T21:23:29+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/55e7a4e"
+    },
+    {
+     "sha": "823191d",
+     "msg": "Modify release workflow for multi-APK build and upload",
+     "date": "2026-11-13T21:23:18+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/823191d"
+    },
+    {
+     "sha": "2254612",
+     "msg": "Refactor budget tests for week calculations",
+     "date": "2026-11-13T21:23:04+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/2254612"
+    },
+    {
+     "sha": "7bb8dd5",
+     "msg": "Refactor lastDaysSpending to weekSpending",
+     "date": "2026-11-13T21:22:53+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/7bb8dd5"
+    },
+    {
+     "sha": "783ccd6",
+     "msg": "Add startOfWeek function to calculate week's start",
+     "date": "2026-11-13T21:22:37+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/783ccd6"
+    },
+    {
+     "sha": "7ee5e07",
+     "msg": "Enhance tab navigation with epoch tracking",
+     "date": "2026-11-13T21:22:22+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/7ee5e07"
+    },
+    {
+     "sha": "d281aa0",
+     "msg": "Refactor onboarding screen to use staggered children",
+     "date": "2026-11-13T21:22:10+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/d281aa0"
+    },
+    {
+     "sha": "2d1baa5",
+     "msg": "Modify BudgetsScreen to include epoch parameter",
+     "date": "2026-11-13T21:22:00+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/2d1baa5"
+    },
+    {
+     "sha": "922db62",
+     "msg": "Implement staggered and tab reveal animations",
+     "date": "2026-11-13T21:21:46+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/922db62"
+    },
+    {
+     "sha": "c76379f",
+     "msg": "Enhance donut chart with progress and animation updates",
+     "date": "2026-11-13T21:21:33+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/c76379f"
+    },
+    {
+     "sha": "c7eaf62",
+     "msg": "Add epoch parameter and improve UI animations",
+     "date": "2026-11-13T21:21:18+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/c7eaf62"
+    },
+    {
+     "sha": "7c0b4a9",
+     "msg": "Update README.md",
+     "date": "2026-11-13T20:28:00+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/7c0b4a9"
+    },
+    {
+     "sha": "8607227",
+     "msg": "Enhance README with AI release notes and secrets info",
+     "date": "2026-11-13T12:57:32+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/8607227"
+    },
+    {
+     "sha": "a86da9f",
+     "msg": "Add release_notes.py script for generating release notes",
+     "date": "2026-11-13T12:57:16+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/a86da9f"
+    },
+    {
+     "sha": "54684b3",
+     "msg": "Add signing output to release workflow",
+     "date": "2026-11-13T12:56:42+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/54684b3"
+    },
+    {
+     "sha": "644cc12",
+     "msg": "Initial commit",
+     "date": "2026-11-13T12:46:21+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/644cc12"
+    },
+    {
+     "sha": "373ecff",
+     "msg": "Add GitHub Actions workflow for APK release",
+     "date": "2026-11-13T12:45:35+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/373ecff"
+    },
+    {
+     "sha": "9d60b24",
+     "msg": "Create .gitignore for Flutter/Dart",
+     "date": "2026-11-13T12:45:06+08:00",
+     "url": "https://github.com/Pylxyr/Tally/commit/9d60b24"
+    }
+   ],
+   "weeks": null
+  },
+  {
+   "name": "AK400SE",
+   "description": null,
+   "language": "C#",
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/AK400SE",
+   "pushed": "2026-11-17T01:31:12+00:00",
+   "stars": null,
+   "archived": false,
+   "license": "MIT",
+   "release": {
+    "tag": "v0.3.0",
+    "name": null,
+    "url": "https://github.com/Pylxyr/AK400SE/releases/tag/v0.3.0",
+    "published": "2026-11-17T01:31:12+00:00",
+    "prerelease": false,
+    "body": null
+   },
+   "commits": [
+    {
+     "sha": "7fe3bbc",
+     "msg": "Release 0.3.0",
+     "date": "2026-11-17T01:31:12+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/7fe3bbc"
+    },
+    {
+     "sha": "56148b2",
+     "msg": "Add alarm, live 7-segment readout, dark mode; uninstall previous version",
+     "date": "2026-11-17T09:17:04+08:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/56148b2"
+    },
+    {
+     "sha": "e45ab4c",
+     "msg": "Release 0.2.0",
+     "date": "2026-11-15T12:23:41+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/e45ab4c"
+    },
+    {
+     "sha": "13f00ca",
+     "msg": "Rename the app to AK400SE (exe, namespace, task, settings folder, installer, assets) with a one-time clean-up of the old DeepCool Lite install",
+     "date": "2026-11-15T12:19:49+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/13f00ca"
+    },
+    {
+     "sha": "79328f6",
+     "msg": "Add a Celsius / Fahrenheit setting (mode byte 35 for Fahrenheit, converted on the PC) with window control and tests",
+     "date": "2026-11-15T12:18:34+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/79328f6"
+    },
+    {
+     "sha": "2775968",
+     "msg": "Installer: refresh the shell icon cache after install so an updated icon shows",
+     "date": "2026-11-15T12:15:12+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/2775968"
+    },
+    {
+     "sha": "b3f31be",
+     "msg": "README: describe the app and its disclaimers",
+     "date": "2026-11-15T05:30:50+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/b3f31be"
+    },
+    {
+     "sha": "557b8d3",
+     "msg": "Release 0.1.1",
+     "date": "2026-11-15T05:30:59+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/557b8d3"
+    },
+    {
+     "sha": "1c1f0e8",
+     "msg": "UI: robust resizable layout (nothing cut off), section headers; new DeepCool-teal block icon; full-size window icon; pick up PawnIO installed while running",
+     "date": "2026-11-15T05:27:01+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/1c1f0e8"
+    },
+    {
+     "sha": "bdfb65b",
+     "msg": "README: drop unmeasured and extra claims",
+     "date": "2026-11-15T00:07:31+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/bdfb65b"
+    },
+    {
+     "sha": "47a5b0b",
+     "msg": "README rewritten for ordinary users; technical content moved to docs/development.md",
+     "date": "2026-11-15T00:06:04+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/47a5b0b"
+    },
+    {
+     "sha": "621750a",
+     "msg": "Installer (Inno Setup, consent + SHA-256-checked PawnIO), build/check scripts, CI and Cut-release publish the installer + SHA256SUMS",
+     "date": "2026-11-15T00:04:56+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/621750a"
+    },
+    {
+     "sha": "d4ce4ee",
+     "msg": "Turn the console exe into a tray app: WinForms window, tray icon, hardware layer using the verified-device checks, self-contained csproj, icon, asInvoker manifest",
+     "date": "2026-11-14T17:18:20+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/d4ce4ee"
+    },
+    {
+     "sha": "e8d31c4",
+     "msg": "Add UI-free logic: device verification, write guard, mode scheduling, settings, status, engine, startup task XML (+ tests)",
+     "date": "2026-11-14T17:14:11+00:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/e8d31c4"
+    },
+    {
+     "sha": "e91ebcd",
+     "msg": "Treat a 0 CPU temperature as unreadable and point to the PawnIO install",
+     "date": "2026-11-14T20:08:08+08:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/e91ebcd"
+    },
+    {
+     "sha": "a6a2f13",
+     "msg": "Pick the HID report ID from the device descriptor, print diagnostics when the cooler won't connect",
+     "date": "2026-11-14T20:00:12+08:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/a6a2f13"
+    },
+    {
+     "sha": "0535bf7",
+     "msg": "Initial import of deepcool-lite",
+     "date": "2026-11-14T19:53:50+08:00",
+     "url": "https://github.com/Pylxyr/AK400SE/commit/0535bf7"
+    }
+   ],
+   "weeks": null
+  },
+  {
+   "name": "PyxeeRadio",
+   "description": null,
+   "language": null,
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/PyxeeRadio",
+   "pushed": null,
+   "stars": null,
+   "archived": false,
+   "license": null,
+   "release": null,
+   "commits": [],
+   "weeks": null
+  },
+  {
+   "name": "PyxeeTB",
+   "description": null,
+   "language": null,
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/PyxeeTB",
+   "pushed": null,
+   "stars": null,
+   "archived": false,
+   "license": null,
+   "release": null,
+   "commits": [],
+   "weeks": null
+  },
+  {
+   "name": "PTB",
+   "description": null,
+   "language": null,
+   "topics": [],
+   "homepage": null,
+   "url": "https://github.com/Pylxyr/PTB",
+   "pushed": null,
+   "stars": null,
+   "archived": false,
+   "license": null,
+   "release": null,
+   "commits": [],
+   "weeks": null
+  }
+ ]
+}
